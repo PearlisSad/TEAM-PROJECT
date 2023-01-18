@@ -1,0 +1,20 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <link rel="stylesheet" href="style.css" />
+  <title>{% block title %}{% endblock %} - Restaurant System</title>
+  {% block html_head %}{% endblock %}
+</head>
+<body>
+  <div id="content">
+    <h1>replace this with page header</h1>
+    {% block content %}{% endblock %}
+  </div>
+
+  <div id="footer">
+    {% block footer %}
+    &copy; Copyright 2023 by <a href="/about">Group 29</a>.
+    {% endblock %}
+  </div>
+</body>
