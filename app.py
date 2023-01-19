@@ -1,6 +1,8 @@
 from flask import Flask, render_template
+from sql import configure_db
 
 app = Flask(__name__)
+configure_db(app)
 
 @app.route('/')
 def home():
