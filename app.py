@@ -9,16 +9,28 @@ db.init_app(app)
 
 class Menu(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(120), unique=True, nullable=False)
-    type = db.Column(db.String(80), unique=True, nullable=False)
-    price = db.Column(db.String(7), unique=True, nullable=False)
-    cals = db.Column(db.String(5), unique=True, nullable=False)
-    diet = db.Column(db.String(2), unique=True, nullable=False)
+    name = db.Column(db.String(120), nullable=False)
+    type = db.Column(db.String(80), nullable=False)
+    price = db.Column(db.String(7), nullable=False)
+    cals = db.Column(db.String(5), nullable=False)
+    diet = db.Column(db.String(2))
 
     def __repr__(self):
         return '<Menu %r>' % self.id
 
-@app.route('/')
+def ResetDatabase():
+    with app.app_context():
+        db.drop_all()
+        db.create_all()
+
+def Store():
+    with app.app_context():
+        item = Menu(name = "hamburger", type = "food", price = "9.65", cals = "678", diet = "V")
+        db.session.add(item)
+        db.session.commit()
+
+
+@app.route('/', methods=['GET'])
 def home():
     return render_template('home.html')
 
