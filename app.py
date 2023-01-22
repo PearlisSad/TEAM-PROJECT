@@ -23,12 +23,6 @@ def ResetDatabase():
         db.drop_all()
         db.create_all()
 
-def Store():
-    with app.app_context():
-        item = Menu(name = "hamburger", type = "food", price = "9.65", cals = "678", diet = "V")
-        db.session.add(item)
-        db.session.commit()
-
 
 @app.route('/', methods=['GET'])
 def home():
