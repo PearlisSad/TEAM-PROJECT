@@ -3,14 +3,37 @@
 
 {% block content %}
 
-<h2>menu</h2>
-<h4>food</h4>
-<ul>
+<h2>Menu</h2>
 
-{% for item in items %}
-<li>{{ item.name }},{{ item.price }},{{ item.cals }},{{ item.diet }}</li>
-{% endfor %}
-
-</ul>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Price (£)</th>
+        <th>Calories(kCal)</th>
+        <th>Dietary Info</th>
+    </tr>
+    <tr>
+        <td><u><b>Food</b></u></td>
+    </tr>
+    {% for food in foods %}
+    <tr>
+        <td>{{ food.name }}</td>
+        <td>{{ food.price }}</td>
+        <td>{{ food.cals }}</td>
+        <td>{{ food.diet }}</td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <td><u><b>Drinks</b></u></td>
+    </tr>
+    {% for drink in drinks %}
+    <tr>
+        <td>{{ drink.name }}</td>
+        <td>{{ drink.price }}</td>
+        <td>{{ drink.cals }}</td>
+        <td>{{ drink.diet }}</td>
+    </tr>
+    {% endfor %}
+</table>
 
 {% endblock %}
