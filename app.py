@@ -40,7 +40,8 @@ def about():
 
 @app.route('/menu/')
 def menu():
-    return render_template('menu.html')
+    items = Menu.query.all()
+    return render_template('menu.html', items=items)
 
 @app.route('/orders/')
 def orders():
