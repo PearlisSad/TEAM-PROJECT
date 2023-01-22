@@ -13,7 +13,7 @@ class Menu(db.Model):
     type = db.Column(db.String(80), nullable=False)
     price = db.Column(db.String(7), nullable=False)
     cals = db.Column(db.String(5), nullable=False)
-    diet = db.Column(db.String(2))
+    diet = db.Column(db.String(10))
 
     def __repr__(self):
         return '<Menu %r>' % self.id
