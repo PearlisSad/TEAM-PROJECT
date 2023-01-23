@@ -34,8 +34,9 @@ def about():
 
 @app.route('/menu/')
 def menu():
-    items = Menu.query.all()
-    return render_template('menu.html', items=items)
+    foods = Menu.query.filter_by(type='food')
+    drinks = Menu.query.filter_by(type='drink')
+    return render_template('menu.html', foods=foods, drinks=drinks)
 
 @app.route('/orders/')
 def orders():
