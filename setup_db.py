@@ -11,4 +11,7 @@ with app.app_context():
     db.session.add(item1)
     db.session.add(item2)
     db.session.add(item3)
+    
+    User1 = Admin_User(username= "tcb", password="password")
+    db.session.add(User1)
     db.session.commit()
