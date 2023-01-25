@@ -2,35 +2,32 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-  <link rel="stylesheet" href="style.css" />
-  <title></title>
+  <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+  <title>{% block title %}{% endblock %} - Restaurant System</title>
 </head>
 
 <body>
-  <!-- Header banner-->
-  <div class="header">
-    <div class="inner_header">
-      <div class="logo_container">
-        <img src="../static/logo.png" alt="Oaxaca">
+    <!-- Header banner-->
+    <div class="header">
+      <div class="inner_header">
+        <div class="logo_container">
+          <img src="../static/logo.png" alt="Oaxaca">
+        </div>
+        <ul class="navigation">
+          <a href="/"><li>Home</li></a>
+          <a href="/about"><li>About</li></a>
+          <a href="/menu"><li>Menu</li></a>
+        </ul>
       </div>
-      <ul class="navigation">
-        <a href="home.html"><li>Home</li></a>
-        <a href="about.html"><li>About</li></a>
-        <a href="menu.html"><li>Menu</li></a>
-      </ul>
     </div>
+
+  <div id="content">
+    {% block content %}{% endblock %}
   </div>
 
-<!-- Page Contents-->
-<div class="row">
-  <div class="column">
-    <img src="../static/food.jpg" alt="Food1" style="width:100%">
+  <div id="footer">
+    {% block footer %}
+    &copy; Copyright 2023 by <a href="/about">Group 29</a>.
+    {% endblock %}
   </div>
-  <div class="column">
-    <img src="../static/food2.jpg" alt="Food2" style="width:100%">
-  </div>
-  <div class="column">
-    <img src="../static/tacos.jpg" alt="Food3" style="width:100%">
-  </div>
-</div>
 </body>
