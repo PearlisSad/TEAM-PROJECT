@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
-import sqlite3
+from cryptography.fernet import Fernet
 
 # from sql import configure_db
 # ------------------------------------------------------------------------------
@@ -9,7 +9,7 @@ import sqlite3
 db = SQLAlchemy()
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
-app.config['SECRET_KEY'] = 'secret'
+app.secret_key = 'super secret key'
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -34,7 +34,7 @@ class Admin_User(UserMixin, db.Model):
 
     username = db.Column(db.String(20), unique=True, nullable=False)
 
-    password = db.Column(db.String(20), unique=True, nullable=False)
+    password = db.Column(db.String(50), unique=True, nullable=False)
 
 
 def __repr__(self):
@@ -44,22 +44,31 @@ def __repr__(self):
 # defines
 # ------------------------------------------------------------------------------
 
-#db = sqlite3.connect(".\instance\database.db")
-#es = db.execute("select name from Menu")
-
-#for row in res:
-    #print(str(row))
-    
+# for resetting the datbase context
 def ResetDatabase():
     with app.app_context():
         db.drop_all()
         db.create_all()
 
-
+# for loading user
 @login_manager.user_loader
 def load_user(user_id):
     return Admin_User.query.get(int(user_id))
 
+
+# encryption settings
+
+#def write_key():
+    #key = Fernet.generate_key()
+    #with open("key.key", "wb") as key_file: 
+        #key_file.write(key) 
+
+def load_key():
+    return open("key.key", "rb").read()
+
+#write_key() 
+key = load_key()
+f = Fernet(key)
 
 # routes customer-html
 # ------------------------------------------------------------------------------
@@ -92,22 +101,27 @@ def orders():
 
 @app.route('/login/', methods=['POST', 'GET'])
 def login():
-    # if request.method == 'POST':
-    # username = request.form['username']
-    # password = request.form['password']
-    user = Admin_User.query.filter_by(username='tcb').first()
+    
+    user = Admin_User.query.filter_by(username='waiter').first()
     uname = user.username
     pword = user.password
+    
+    pword =  f.decrypt(pword)
+    pword = pword.decode()
+   
     if request.method == 'POST' :
         username = request.form['username']
         password = request.form['password']
+        
         if username == uname and password == pword:
             login_user(user)
-            return render_template('login-admin.html')
+            return render_template('status-admin.html')
         
         else:
-            return render_template('home.html')
-
+            return 'error logging in'
+        
+    else:
+        return render_template('login-admin.html')
  
 @app.route('/logout/')
 @login_required

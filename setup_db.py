@@ -15,7 +15,9 @@ with app.app_context():
     db.session.add(item2)
     db.session.add(item3)
     
-    User1 = Admin_User(username= "tcb", password="password")
+    wpassword = "password"
+    wpassword = wpassword.encode()
+    User1 = Admin_User(username= "waiter", password = f.encrypt(wpassword))
     db.session.add(User1)
     db.session.commit()
     
