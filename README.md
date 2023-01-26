@@ -2,7 +2,8 @@
 
 This project uses Flask
 
-install flask using `pip install flask` and then `pip install flask-sqlalchemy`.
+install flask using `pip install flask`, `pip install flask-sqlalchemy` and 'pip install flask_login'.
+install cryptography.fernet using 'pip install cryptography'
 
 run server simply with `python app.py` 
 
