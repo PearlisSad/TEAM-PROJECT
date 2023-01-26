@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
 from cryptography.fernet import Fernet
+import hashlib
 
 # from sql import configure_db
 # ------------------------------------------------------------------------------
@@ -58,11 +59,6 @@ def load_user(user_id):
 
 # encryption settings
 
-#def write_key():
-    #key = Fernet.generate_key()
-    #with open("key.key", "wb") as key_file: 
-        #key_file.write(key) 
-
 def load_key():
     return open("key.key", "rb").read()
 
@@ -109,7 +105,7 @@ def login():
     pword =  f.decrypt(pword)
     pword = pword.decode()
    
-    if request.method == 'POST' :
+    if request.method == 'POST' :                 #START OF PASSWORD HANDLING SECTION
         username = request.form['username']
         password = request.form['password']
         
