@@ -1,8 +1,10 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
+import sqlite3
 
 # from sql import configure_db
+# ------------------------------------------------------------------------------
 
 db = SQLAlchemy()
 app = Flask(__name__)
@@ -16,6 +18,7 @@ db.init_app(app)
 
 
 # for menu table
+# ------------------------------------------------------------------------------
 
 class Menu(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -28,15 +31,25 @@ class Menu(db.Model):
 
 class Admin_User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
+
     username = db.Column(db.String(20), unique=True, nullable=False)
 
     password = db.Column(db.String(20), unique=True, nullable=False)
 
-    def __repr__(self):
-        return '<Menu %r>' % self.id
+
+def __repr__(self):
+    return '<Menu %r>' % self.id
+
 
 # defines
+# ------------------------------------------------------------------------------
 
+#db = sqlite3.connect(".\instance\database.db")
+#es = db.execute("select name from Menu")
+
+#for row in res:
+    #print(str(row))
+    
 def ResetDatabase():
     with app.app_context():
         db.drop_all()
@@ -47,7 +60,10 @@ def ResetDatabase():
 def load_user(user_id):
     return Admin_User.query.get(int(user_id))
 
-# routes customer-html 
+
+# routes customer-html
+# ------------------------------------------------------------------------------
+
 
 @app.route('/', methods=['GET'])
 def home():
@@ -71,23 +87,41 @@ def orders():
     return render_template('orders.html')
 
 # html admin-login
+# ------------------------------------------------------------------------------
 
-@app.route('/login/')
-def index():
-    user = Admin_User.query.filter_by(username= 'tcb').first()
-    login_user(user)
-    return render_template('login-admin.html')    
 
+@app.route('/login/', methods=['POST', 'GET'])
+def login():
+    # if request.method == 'POST':
+    # username = request.form['username']
+    # password = request.form['password']
+    user = Admin_User.query.filter_by(username='tcb').first()
+    uname = user.username
+    pword = user.password
+    if request.method == 'POST' :
+        username = request.form['username']
+        password = request.form['password']
+        if username == uname and password == pword:
+            login_user(user)
+            return render_template('login-admin.html')
+        
+        else:
+            return render_template('home.html')
+
+ 
 @app.route('/logout/')
 @login_required
 def logout():
     logout_user()
-    return render_template('logout-admin.html') 
-    
+    return render_template('logout-admin.html')
+
+
 @app.route('/status-admin/')
 @login_required
 def adminhome():
-    return render_template('status-admin.html') 
+    return render_template('status-admin.html')
+
+# ------------------------------------------------------------------------------
 
 
 if __name__ == '__main__':

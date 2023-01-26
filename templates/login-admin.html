@@ -1,8 +1,36 @@
-<!-- all content must be inside `block content` and `endblock`-->
-{% extends "base.html" %}
+<!-- all content must be inside `block content` and `endblock` -->
+{% extends 'base.html' %}
 
 {% block content %}
+  <head>
+    <link rel="stylesheet" href="" />
 
-<h3>login</h3>
-
+    <script>
+      function validateForm() {
+        var x = document.forms['login-form']['username'].value
+        if (x == null || x == '') {
+          alert('Invalid Username input')
+          return false
+        }
+        var y = document.forms['login-form']['password'].value
+        if (y == null || y == '') {
+          alert('Invalid Password input')
+          return false
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div>
+      <form name="login-form" action="/login" onsubmit="return validateForm()" target="_self" method="POST">
+        <h2>Login:</h2>
+        {% if error %}
+          <p>{{ error }}</p>
+        {% endif %}
+        <input type="text" name="username" id="id_username" /><br />
+        <input type="password" name="password" id="id_password" /><br />
+        <input type="submit" value="Submit" /><br />
+      </form>
+    </div>
+  </body>
 {% endblock %}

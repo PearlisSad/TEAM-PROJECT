@@ -2,6 +2,9 @@ from app import *
 
 ResetDatabase()
 
+# Database context
+#------------------------------------------------------------------------------
+
 with app.app_context():
     item = Menu(name = "6oz Beef Burger", type = "food", price = "10.65", cals = "774", diet = "")
     item1 = Menu(name = "Vegan Burger", type = "food", price = "9.05", cals = "678", diet = "Ve")
@@ -15,3 +18,5 @@ with app.app_context():
     User1 = Admin_User(username= "tcb", password="password")
     db.session.add(User1)
     db.session.commit()
+    
+#------------------------------------------------------------------------------
