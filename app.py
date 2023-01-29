@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
 from cryptography.fernet import Fernet
+from datetime import datetime
 
 # from sql import configure_db
 # ------------------------------------------------------------------------------
@@ -24,7 +25,7 @@ class Menu(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(120), nullable=False)
     type = db.Column(db.String(80), nullable=False)
-    price = db.Column(db.String(7), nullable=False)
+    price = db.Column(db.Integer, nullable=False)
     cals = db.Column(db.String(5), nullable=False)
     diet = db.Column(db.String(10))
 
@@ -35,6 +36,16 @@ class Admin_User(UserMixin, db.Model):
     username = db.Column(db.String(20), unique=True, nullable=False)
 
     password = db.Column(db.String(50), unique=True, nullable=False)
+
+class Orders(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    table_id = db.Column(db.Integer)
+    menu_item = db.Column(db.String(80), nullable=False)
+    menu_price = db.Column(db.String(7), nullable=False)
+    order_time = db.Column(db.DateTime, default=datetime.utcnow)
+    delivery_time = db.Column(db.DateTime, default=datetime.utcnow)
+
+
 
 
 def __repr__(self):
