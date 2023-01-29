@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
-from cryptography.fernet import Fernet
+import hashlib as h
 
 # from sql import configure_db
 # ------------------------------------------------------------------------------
@@ -55,20 +55,10 @@ def ResetDatabase():
 def load_user(user_id):
     return Admin_User.query.get(int(user_id))
 
-
-# encryption settings
-
-#def write_key():
-    #key = Fernet.generate_key()
-    #with open("key.key", "wb") as key_file: 
-        #key_file.write(key) 
-
-def load_key():
-    return open("key.key", "rb").read()
-
-#write_key() 
-key = load_key()
-f = Fernet(key)
+def hash(input):
+    b = bytearray()
+    b.extend(map(ord, input))
+    return h.sha3_256(b).hexdigest()
 
 # routes customer-html
 # ------------------------------------------------------------------------------
@@ -105,13 +95,11 @@ def login():
     user = Admin_User.query.filter_by(username='waiter').first()
     uname = user.username
     pword = user.password
-    
-    pword =  f.decrypt(pword)
-    pword = pword.decode()
    
-    if request.method == 'POST' :
+    if request.method == 'POST' :                 #START OF PASSWORD HANDLING SECTION
         username = request.form['username']
         password = request.form['password']
+        password = hash(password)
         
         if username == uname and password == pword:
             login_user(user)
