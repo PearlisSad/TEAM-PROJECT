@@ -1,7 +1,6 @@
 from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
-from cryptography.fernet import Fernet
 import hashlib as h
 
 # from sql import configure_db
@@ -55,16 +54,6 @@ def ResetDatabase():
 @login_manager.user_loader
 def load_user(user_id):
     return Admin_User.query.get(int(user_id))
-
-
-# encryption settings
-
-def load_key():
-    return open("key.key", "rb").read()
-
-#write_key() 
-key = load_key()
-f = Fernet(key)
 
 def hash(input):
     b = bytearray()
