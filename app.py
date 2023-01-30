@@ -122,6 +122,16 @@ def orders(num):
     test = Orders.query.filter_by(table_id = num)
     return render_template('orders.html', num = num, test=test)
 
+@app.route('/paid/<int:num>/')
+def paid(num):
+    test = Orders.query.filter_by(table_id = num)
+
+    for t in test:
+        db.session.delete(t)
+        db.session.commit()
+
+    return redirect('/menu/')
+
 # html admin-login
 # ------------------------------------------------------------------------------
 
