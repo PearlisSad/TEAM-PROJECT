@@ -11,6 +11,7 @@
         <th>Price (£)</th>
         <th>Calories(kCal)</th>
         <th>Dietary Info</th>
+        <th>Add To Order</th>
     </tr>
     <tr>
         <td><u><b>Food</b></u></td>
@@ -21,6 +22,11 @@
         <td>{{ food.price }}</td>
         <td>{{ food.cals }}</td>
         <td>{{ food.diet }}</td>
+        <td>
+            <form action="/menu/{{num}}/{{food.id}}">
+                <button type="submit">Add</button>
+            </form>
+        </td>
     </tr>
     {% endfor %}
     <tr>
@@ -32,8 +38,15 @@
         <td>{{ drink.price }}</td>
         <td>{{ drink.cals }}</td>
         <td>{{ drink.diet }}</td>
+        <td>
+            <form action="/menu/{{num}}/{{drink.id}}">
+                <button type="submit">Add</button>
+            </form>
+        </td>
     </tr>
     {% endfor %}
 </table>
-
+<form action="/orders/{{num}}" method="GET">
+    <button>Orders</button>
+</form>
 {% endblock %}

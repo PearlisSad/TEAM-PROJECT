@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
 from cryptography.fernet import Fernet
@@ -43,10 +43,7 @@ class Orders(db.Model):
     menu_item = db.Column(db.String(80), nullable=False)
     menu_price = db.Column(db.String(7), nullable=False)
     order_time = db.Column(db.DateTime, default=datetime.utcnow)
-    delivery_time = db.Column(db.DateTime, default=datetime.utcnow)
-
-
-
+    delivery_time = db.Column(db.DateTime)
 
 def __repr__(self):
     return '<Menu %r>' % self.id
@@ -95,16 +92,35 @@ def about():
     return render_template('about.html')
 
 
-@app.route('/menu/')
+@app.route('/menu/',  methods=['POST', 'GET'])
 def menu():
+    if request.method == 'POST':
+        number = request.form['num']
+        return redirect('/menu/' + number)
+    else:
+        return render_template('table.html')
+
+@app.route('/menu/<int:num>/', methods=['POST', 'GET'])
+def tableMenu(num):
     foods = Menu.query.filter_by(type='food')
     drinks = Menu.query.filter_by(type='drink')
-    return render_template('menu.html', foods=foods, drinks=drinks)
+    return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
+@app.route('/menu/<int:num>/<int:id>/')
+def menuAdd(num, id):
+    order = Menu.query.get(id)
+    orders = Orders(table_id = num, menu_item = order.name, menu_price = order.price)
+    db.session.add(orders)
+    db.session.commit()
 
-@app.route('/orders/')
-def orders():
-    return render_template('orders.html')
+    foods = Menu.query.filter_by(type='food')
+    drinks = Menu.query.filter_by(type='drink')
+    return render_template('menu.html', foods=foods, drinks=drinks, num = num)
+
+@app.route('/orders/<int:num>/')
+def orders(num):
+    test = Orders.query.filter_by(table_id = num)
+    return render_template('orders.html', num = num, test=test)
 
 # html admin-login
 # ------------------------------------------------------------------------------
