@@ -16,6 +16,10 @@
         
     {% endfor %}
 
+    <p> Number of Items - {{count}}</p>
+
+    <p> Total Price - {{total}}</p>
+
     <form action="/paid/{{num}}" method="GET">
         <button>Paid</button>
     </form>

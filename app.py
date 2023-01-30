@@ -120,7 +120,18 @@ def menuAdd(num, id):
 @app.route('/orders/<int:num>/')
 def orders(num):
     test = Orders.query.filter_by(table_id = num)
-    return render_template('orders.html', num = num, test=test)
+
+    #count the number of items
+    count = Orders.query.filter_by(table_id = num).count()
+    #sum of the prices
+    total = format(sumPrice(test), '.2f')
+    return render_template('orders.html', num = num, test=test, count=count, total = total)
+
+def sumPrice(test):
+    total = 0
+    for t in test:
+        total += float(t.menu_price)
+    return total
 
 @app.route('/paid/<int:num>/')
 def paid(num):
