@@ -17,8 +17,14 @@ with app.app_context():
     
     wpassword = "password"
     wpassword = hash(wpassword)
-    User1 = Admin_User(username= "waiter", password = wpassword)
+    User1 = Admin_User(type = "waiter", username= "Tommy", password = wpassword)
+    
+    wpassword = "password2"
+    wpassword = hash(wpassword)
+    User2 = Admin_User(type = "kitchen", username= "Vanessa", password = wpassword)
+    
     db.session.add(User1)
+    db.session.add(User2)
     db.session.commit()
     
 #------------------------------------------------------------------------------

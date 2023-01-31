@@ -32,6 +32,8 @@ class Menu(db.Model):
 
 class Admin_User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    
+    type = db.Column(db.String(20), unique=True, nullable=False)
 
     username = db.Column(db.String(20), unique=True, nullable=False)
 
@@ -89,6 +91,9 @@ def menu():
         return redirect('/menu/' + number)
     else:
         return render_template('table.html')
+    
+# Menu for customers
+# ------------------------------------------------------------------------------
 
 @app.route('/menu/<int:num>/', methods=['POST', 'GET'])
 def tableMenu(num):
@@ -140,21 +145,42 @@ def paid(num):
 @app.route('/login/', methods=['POST', 'GET'])
 def login():
     
-    user = Admin_User.query.filter_by(username='waiter').first()
-    uname = user.username
-    pword = user.password
+    #user = Admin_User.query.filter_by(type = "waiter").first()
+    #uname = user.username
+    #pword = user.password
    
     if request.method == 'POST' :                 #START OF PASSWORD HANDLING SECTION
-        username = request.form['username']
-        password = request.form['password']
-        password = hash(password)
+        request_username = request.form['username']
+        request_password = request.form['password']
+        request_password = hash(request_password)
         
-        if username == uname and password == pword:
-            login_user(user)
-            return render_template('status-admin.html')
+        user = Admin_User.query.filter_by(username = request_username).first()
         
+        type = user.type
+        uname = user.username
+        pword = user.password
+        
+        print(uname, pword, type)
+        
+        if type == 'waiter':    # Scanner for type of staff member
+            
+            if request_username == uname and request_password == pword:
+                login_user(user)
+                return render_template('status-waiter.html')
+
+            else:
+                return 'error logging in (error code:1)'
+            
+        elif type == 'kitchen':
+            
+            if request_username == uname and request_password == pword:
+                login_user(user)
+                return render_template('status-kitchen.html')
+            else:
+                return 'error logging in (error code:2)'
+
         else:
-            return 'error logging in'
+            return 'no such type of user'
         
     else:
         return render_template('login-admin.html')
