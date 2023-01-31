@@ -3,6 +3,28 @@
 
 {% block content %}
 
-<h3>orders</h3>
+    <h1>Orders</h1>
+
+    <h2>Table {{num}}</h2>
+
+    {% for t in test%}
+        
+        
+        <h3>{{t.menu_item}}, {{t.menu_price}}</h3>
+        <div></div>
+    
+        
+    {% endfor %}
+
+    <p> Number of Items - {{count}}</p>
+
+    <p> Total Price - {{total}}</p>
+
+    <form action="/paid/{{num}}" method="GET">
+        <button>Paid</button>
+    </form>
+    <form action="/menu/{{num}}" method="GET">
+        <button>Back To Menu</button>
+    </form>
 
 {% endblock %}
