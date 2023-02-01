@@ -131,7 +131,6 @@ def sumPrice(test):
 @app.route('/paid/<int:num>/')
 def paid(num):
     test = Orders.query.filter_by(table_id = num)
-
     for t in test:
         db.session.delete(t)
         db.session.commit()
@@ -191,6 +190,11 @@ def logout():
     logout_user()
     return render_template('logout-admin.html')
 
+@app.route('/status-waiter/')
+@login_required
+def ordersLog():
+    test = Orders.query.all()
+    return render_template("status-waiter.html",test = test )
 
 @app.route('/status-admin/')
 @login_required
@@ -198,7 +202,6 @@ def adminhome():
     return render_template('status-admin.html')
 
 # ------------------------------------------------------------------------------
-
 
 if __name__ == '__main__':
     app.run(debug=True)

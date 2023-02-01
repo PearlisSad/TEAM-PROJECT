@@ -1,8 +1,25 @@
 <!-- all content must be inside `block content` and `endblock`-->
 {% extends "base.html" %}
 
+<title>{% block title %}Waiter Status{% endblock %}</title>
+
 {% block content %}
 
-<h3>status for waiter</h3>
+<h2>Menu</h2>
 
+<table>
+    <tr>
+        <th>Table Num</th>
+        <th>Item</th>
+        <th>Price (£)</th>
+        <th>Paid</th>
+    </tr>
+    {% for t in test %}
+    <tr>
+        <td>{{ t.table_id}}</td>
+        <td>{{ t.menu_item }}</td>
+        <td>{{ t.menu_price }}</td>
+    </tr>
+    {% endfor %}
+</table>
 {% endblock %}
