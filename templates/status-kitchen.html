@@ -13,11 +13,11 @@
         <th>Item</th>
         <th>Price (£)</th>
     </tr>
-    {% for t in test %}
+    {% for order in orderdb %}
     <tr>
-        <td>{{ t.table_id}}</td>
-        <td>{{ t.menu_item }}</td>
-        <td>{{ t.menu_price }}</td>
+        <td>{{ order.table_id}}</td>
+        <td>{{ order.menu_item }}</td>
+        <td>{{ order.menu_price }}</td>
     </tr>
     {% endfor %}
 </table>
