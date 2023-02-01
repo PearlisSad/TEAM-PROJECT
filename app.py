@@ -130,12 +130,11 @@ def sumPrice(orderdb):
 
 @app.route('/paid/<int:num>/')
 def paid(num):
-    orderdb = Orders.query.filter_by(table_id = num)
-    for order in orderdb:
-        db.session.delete(order)
-        db.session.commit()
+    orderdb = Orders.query.filter_by(id = num).first()
+    db.session.delete(orderdb)
+    db.session.commit()
 
-    return redirect('/menu/')
+    return redirect('/status-waiter/')
 
 # html admin-login
 # ------------------------------------------------------------------------------
