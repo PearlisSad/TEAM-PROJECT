@@ -114,29 +114,27 @@ def menuAdd(num, id):
 
 @app.route('/orders/<int:num>/')
 def orders(num):
-    test = Orders.query.filter_by(table_id = num)
+    orderdb = Orders.query.filter_by(table_id = num)
 
     #count the number of items
     count = Orders.query.filter_by(table_id = num).count()
     #sum of the prices
-    total = format(sumPrice(test), '.2f')
-    return render_template('orders.html', num = num, test=test, count=count, total = total)
+    total = format(sumPrice(orderdb), '.2f')
+    return render_template('orders.html', num = num, orderdb=orderdb, count=count, total = total)
 
-def sumPrice(test):
+def sumPrice(orderdb):
     total = 0
-    for t in test:
-        total += float(t.menu_price)
+    for order in orderdb:
+        total += float(order.menu_price)
     return total
 
 @app.route('/paid/<int:num>/')
 def paid(num):
-    test = Orders.query.filter_by(table_id = num)
+    orderdb = Orders.query.filter_by(id = num).first()
+    db.session.delete(orderdb)
+    db.session.commit()
 
-    for t in test:
-        db.session.delete(t)
-        db.session.commit()
-
-    return redirect('/menu/')
+    return redirect('/status-waiter/')
 
 # html admin-login
 # ------------------------------------------------------------------------------
@@ -166,7 +164,7 @@ def login():
             
             if request_username == uname and request_password == pword:
                 login_user(user)
-                return render_template('status-waiter.html')
+                return redirect('/status-waiter/')
 
             else:
                 return 'error logging in (error code:1)'
@@ -191,6 +189,11 @@ def logout():
     logout_user()
     return render_template('logout-admin.html')
 
+@app.route('/status-waiter/')
+@login_required
+def ordersLog():
+    orderdb = Orders.query.all()
+    return render_template("status-waiter.html",orderdb = orderdb)
 
 @app.route('/status-admin/')
 @login_required
@@ -198,7 +201,6 @@ def adminhome():
     return render_template('status-admin.html')
 
 # ------------------------------------------------------------------------------
-
 
 if __name__ == '__main__':
     app.run(debug=True)
