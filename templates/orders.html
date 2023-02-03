@@ -13,16 +13,17 @@
             <th>Price (£)</th>
             <th></th>
         </tr>
-        {% for t in test%}
+        {% for o in orderdb%}
         <tr>
-            <td>{{ t.menu_item }}</td>
-            <td>{{ t.menu_price }}</td>
-            <td> 
-                <a href="/delete/{{num}}/{{t.id}}">Delete</a>
+            <td>{{ o.menu_item }}</td>
+            <td>{{ o.menu_price }}</td>
+            <td>
+                <form action="/delete/{{num}}/{{o.id}}">
+                    <button type="submit">Delete</button>
+                </form>
             </td>
         </tr>
-
-    {% endfor %}
+        {% endfor %}
     </table>
 
     <p> Number of Items - {{count}}</p>
