@@ -150,11 +150,11 @@ body {
 .title{
     -webkit-text-stroke: 1px #fff;
     color: transparent;
-    background-image: linear-gradient(#000000, #fff, #006847);
+    background-image: linear-gradient(#000000, #D4AF37, #000000);
     background-repeat: no-repeat;
     -webkit-background-clip: text;
     background-position: -1500 0;
-    animation: backcolor 5s linear infinite alternate;
+    animation: backcolor 10s linear infinite alternate;
 }
 @keyframes backcolor {
     100%{
