@@ -7,14 +7,23 @@
 
     <h2>Table {{num}}</h2>
 
-    {% for t in test%}
-        
-        
-        <h3>{{t.menu_item}}, {{t.menu_price}}</h3>
-        <div></div>
-    
-        
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Price (£)</th>
+            <th></th>
+        </tr>
+        {% for t in test%}
+        <tr>
+            <td>{{ t.menu_item }}</td>
+            <td>{{ t.menu_price }}</td>
+            <td> 
+                <a href="/delete/{{num}}/{{t.id}}">Delete</a>
+            </td>
+        </tr>
+
     {% endfor %}
+    </table>
 
     <p> Number of Items - {{count}}</p>
 

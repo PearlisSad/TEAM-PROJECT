@@ -133,6 +133,14 @@ def sumPrice(test):
         total += float(t.menu_price)
     return total
 
+@app.route('/delete/<int:num>/<int:id>/')
+def delete(num, id):
+    order_to_delete = Orders.query.get(id)
+    db.session.delete(order_to_delete)
+    db.session.commit()
+
+    return redirect('/orders/' + str(num))
+
 @app.route('/paid/<int:num>/')
 def paid(num):
     test = Orders.query.filter_by(table_id = num)
