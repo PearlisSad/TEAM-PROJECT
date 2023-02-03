@@ -3,7 +3,8 @@
 
 <head>
   <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
-  <title>{% block title %}{% endblock %} - Restaurant System</title>
+  <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='favicon.ico')}}">
+  <title>{% block title %}{% endblock %} - Oaxaca</title>
 </head>
 
 <body>
@@ -11,7 +12,7 @@
     <div class="header">
       <div class="inner_header">
         <div class="logo_container">
-          <img src="../static/logo.png" alt="Oaxaca">
+          <img src="{{url_for('static', filename='logo.png')}}" alt="Oaxaca">
         </div>
         <ul class="navigation">
           <a href="/"><li>Home</li></a>

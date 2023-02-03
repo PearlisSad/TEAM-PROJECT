@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
-from cryptography.fernet import Fernet
+import hashlib as h
 from datetime import datetime
 
 # from sql import configure_db
@@ -32,6 +32,8 @@ class Menu(db.Model):
 
 class Admin_User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    
+    type = db.Column(db.String(20), unique=True, nullable=False)
 
     username = db.Column(db.String(20), unique=True, nullable=False)
 
@@ -63,20 +65,10 @@ def ResetDatabase():
 def load_user(user_id):
     return Admin_User.query.get(int(user_id))
 
-
-# encryption settings
-
-#def write_key():
-    #key = Fernet.generate_key()
-    #with open("key.key", "wb") as key_file: 
-        #key_file.write(key) 
-
-def load_key():
-    return open("key.key", "rb").read()
-
-#write_key() 
-key = load_key()
-f = Fernet(key)
+def hash(input):
+    b = bytearray()
+    b.extend(map(ord, input))
+    return h.sha3_256(b).hexdigest()
 
 # routes customer-html
 # ------------------------------------------------------------------------------
@@ -99,6 +91,9 @@ def menu():
         return redirect('/menu/' + number)
     else:
         return render_template('table.html')
+    
+# Menu for customers
+# ------------------------------------------------------------------------------
 
 @app.route('/menu/<int:num>/', methods=['POST', 'GET'])
 def tableMenu(num):
@@ -119,18 +114,18 @@ def menuAdd(num, id):
 
 @app.route('/orders/<int:num>/')
 def orders(num):
-    test = Orders.query.filter_by(table_id = num)
+    orderdb = Orders.query.filter_by(table_id = num)
 
     #count the number of items
     count = Orders.query.filter_by(table_id = num).count()
     #sum of the prices
-    total = format(sumPrice(test), '.2f')
-    return render_template('orders.html', num = num, test=test, count=count, total = total)
+    total = format(sumPrice(orderdb), '.2f')
+    return render_template('orders.html', num = num, orderdb=orderdb, count=count, total = total)
 
-def sumPrice(test):
+def sumPrice(orderdb):
     total = 0
-    for t in test:
-        total += float(t.menu_price)
+    for order in orderdb:
+        total += float(order.menu_price)
     return total
 
 @app.route('/delete/<int:num>/<int:id>/')
@@ -143,13 +138,11 @@ def delete(num, id):
 
 @app.route('/paid/<int:num>/')
 def paid(num):
-    test = Orders.query.filter_by(table_id = num)
+    orderdb = Orders.query.filter_by(id = num).first()
+    db.session.delete(orderdb)
+    db.session.commit()
 
-    for t in test:
-        db.session.delete(t)
-        db.session.commit()
-
-    return redirect('/menu/')
+    return redirect('/status-waiter/')
 
 # html admin-login
 # ------------------------------------------------------------------------------
@@ -158,23 +151,42 @@ def paid(num):
 @app.route('/login/', methods=['POST', 'GET'])
 def login():
     
-    user = Admin_User.query.filter_by(username='waiter').first()
-    uname = user.username
-    pword = user.password
-    
-    pword =  f.decrypt(pword)
-    pword = pword.decode()
+    #user = Admin_User.query.filter_by(type = "waiter").first()
+    #uname = user.username
+    #pword = user.password
    
-    if request.method == 'POST' :
-        username = request.form['username']
-        password = request.form['password']
+    if request.method == 'POST' :                 #START OF PASSWORD HANDLING SECTION
+        request_username = request.form['username']
+        request_password = request.form['password']
+        request_password = hash(request_password)
         
-        if username == uname and password == pword:
-            login_user(user)
-            return render_template('status-admin.html')
+        user = Admin_User.query.filter_by(username = request_username).first()
         
+        type = user.type
+        uname = user.username
+        pword = user.password
+        
+        print(uname, pword, type)
+        
+        if type == 'waiter':    # Scanner for type of staff member
+            
+            if request_username == uname and request_password == pword:
+                login_user(user)
+                return redirect('/status-waiter/')
+
+            else:
+                return 'error logging in (error code:1)'
+            
+        elif type == 'kitchen':
+            
+            if request_username == uname and request_password == pword:
+                login_user(user)
+                return render_template('status-kitchen.html')
+            else:
+                return 'error logging in (error code:2)'
+
         else:
-            return 'error logging in'
+            return 'no such type of user'
         
     else:
         return render_template('login-admin.html')
@@ -185,6 +197,11 @@ def logout():
     logout_user()
     return render_template('logout-admin.html')
 
+@app.route('/status-waiter/')
+@login_required
+def ordersLog():
+    orderdb = Orders.query.all()
+    return render_template("status-waiter.html",orderdb = orderdb)
 
 @app.route('/status-admin/')
 @login_required
@@ -192,7 +209,6 @@ def adminhome():
     return render_template('status-admin.html')
 
 # ------------------------------------------------------------------------------
-
 
 if __name__ == '__main__':
     app.run(debug=True)
