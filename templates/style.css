@@ -73,7 +73,7 @@ body {
     content: '';
     height: 3px;
     width: 100%;
-    background: #009688;
+    background: #006847;
     position: absolute;
     left: 0;
     bottom: 0;
@@ -120,7 +120,7 @@ body {
     content:'';
     height: 3px;
     width: 0;
-    background: #248d0f;
+    background: #006847;
     position: absolute;
     left: 0;
     bottom: -7px;
@@ -145,6 +145,21 @@ body {
 .content h1{
     font-size: 70px;
     margin-top: 80px;
+}
+
+.title{
+    -webkit-text-stroke: 1px #fff;
+    color: transparent;
+    background-image: linear-gradient(#000000, #fff, #006847);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-position: -1500 0;
+    animation: backcolor 5s linear infinite alternate;
+}
+@keyframes backcolor {
+    100%{
+        background-position: 0 0;
+    }
 }
 
 .content p{
@@ -177,7 +192,7 @@ button{
     margin:20px 10px;
     border-radius: 25px;
     font-weight: bold;
-    border: 2px solid #248d0f;
+    border: 2px solid #006847;
     background: transparent;
     color: white;
     cursor: pointer;
@@ -194,7 +209,7 @@ button:hover{
 }
 
 span{
-    background:rgba(9, 255, 0, 0.4);
+    background:#006847;
     height: 100%;
     width: 0%;
     border-radius: 25px;
