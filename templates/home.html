@@ -1,21 +1,26 @@
 <!-- all content must be inside `block content` and `endblock`-->
-{% extends "base.html" %}
 
-<title>{% block title %}Home{% endblock %}</title>
+<title>Home</title>
 
-{% block content %}
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-<!-- Page Contents-->
-<div class="row">
-    <div class="column">
-      <img src="../static/food.jpg" alt="Food1" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="../static/food2.jpg" alt="Food2" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="../static/tacos.jpg" alt="Food3" style="width:100%">
-    </div>
-</div>
-
-{% endblock %}
+<body>
+  <div class="banner">
+      <div class="navbar">
+          <img src="../static/logo.png" class="logo">
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+          </ul>
+      </div>
+      <div>
+        <div class="content">
+          <h1>FINE DINE THE MEXICAN WAY</h1>
+          <p>order now from the menu </p>
+        </div>
+      </div>
+  </div>
+</body>
