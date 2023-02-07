@@ -2,26 +2,27 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-  <link rel="stylesheet" href="style.css">
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
   <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='favicon.ico')}}">
   <title>{% block title %}{% endblock %} - Oaxaca</title>
 </head>
 
 <body>
   <!-- Header banner-->
-  <div class="header">
+  <div class="header" id="navbar">
     <div class="inner_header">
       <div class="logo_container">
-        <img src="../static/logo.png" alt="Oaxaca">
+        <img src="{{url_for('static', filename='logo.png')}}" alt="Oaxaca">
       </div>
       <ul class="navigation">
-        <a href="home.html">
+        <a href="/">
           <li>Home</li>
         </a>
-        <a href="about.html">
+        <a href="/about">
           <li>About</li>
         </a>
-        <a href="menu.html">
+        <a href="/menu">
           <li>Menu</li>
         </a>
       </ul>
@@ -35,7 +36,7 @@
   <div id="footer">
     <footer>
       {% block footer %}
-      &copy; Copyright 2023 by <a href="about.html">Group 29</a>.
+      &copy; Copyright 2023 by <a href="/about">Group 29</a>.
       {% endblock %}
     </footer>
   </div>

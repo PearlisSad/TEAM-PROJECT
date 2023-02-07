@@ -6,6 +6,14 @@
     font-family: sans-serif;
 }
 
+#navbar {
+    visibility: hidden;
+}
+
+#footer {
+    visibility: hidden;
+}
+
 body {
     background-color:#E7DED0;
 }
