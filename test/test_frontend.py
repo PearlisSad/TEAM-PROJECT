@@ -22,6 +22,9 @@ class TestStringMethods(unittest.TestCase):
         browser.get('http://127.0.0.1:5000/status-waiter')
         sleep(1)
         assert browser.title == "401 Unauthorized"
+        
+    def test_buttons(self):
+        browser.get('http://127.0.0.1:5000/')
 
 if __name__ == '__main__':
     unittest.main()
