@@ -5,6 +5,7 @@
 {% block head %}
 <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='favicon.ico')}}">
 <link rel="stylesheet" href="{{url_for('static', filename='homepage.css')}}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 {% endblock %}
 
 {% block content %}
@@ -26,7 +27,7 @@
             <p>Serving Wonderful Mexican Flavours Since 2007</p>
               <div>
                 <a href= "/menu"><button type="button"><span></span>Our food</button></a>
-                <button type="button"><span></span>Gallery</button>
+                <div><button type="button"><span></span>Gallery</button></div>
               </div>
           </div>
         </div>
