@@ -1,4 +1,4 @@
-*{
+* {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -15,42 +15,46 @@
 }
 
 body {
-    background-color:#E7DED0;
+    background-color: #E7DED0;
 }
 
-.background{
+.background {
     width: 100%;
     height: 100vh;
-    background-image: linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url(../static/bckground.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url(../static/bckground.jpg);
     background-size: cover;
     background-position: center;
 }
 
 /* Header Banner*/
-.header{
+.header {
     width: 100%;
-    height:120px;
+    height: 120px;
     display: block;
     background-color: darkgreen;
 }
-.inner_header{
+
+.inner_header {
     width: 1000px;
-    height:100%;
-    display:block;
+    height: 100%;
+    display: block;
     margin: 1 auto;
 }
-.logo_container{
+
+.logo_container {
     height: 100%;
     display: table;
     float: left;
 }
-.logo_container img{
+
+.logo_container img {
     height: 100%;
     display: table;
     float: left;
     vertical-align: left;
 }
-.navigation{
+
+.navigation {
     width: 70%;
     margin: 240;
     padding: 35px 0;
@@ -58,15 +62,16 @@ body {
     align-items: center;
     justify-content: space-between;
 }
-.navigation a{
-    height:100%;
+
+.navigation a {
+    height: 100%;
     display: table;
     float: left;
     padding: 0px 20px;
     position: relative;
 }
 
-.navigation a li{
+.navigation a li {
     display: table-cell;
     vertical-align: middle;
     height: 100%;
@@ -74,10 +79,10 @@ body {
     font-family: sans-serif;
     font-size: 16px;
     text-transform: uppercase;
-   
+
 }
 
-.navigation a li::after{
+.navigation a li::after {
     content: '';
     height: 3px;
     width: 100%;
@@ -88,15 +93,15 @@ body {
 
 }
 
-.banner{
+.banner {
     width: 100%;
     height: 100vh;
-    background-image: linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url(../static/bckground.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url(../static/bckground.jpg);
     background-size: cover;
     background-position: center;
 }
 
-.navbar{
+.navbar {
     width: 85%;
     margin: auto;
     padding: 35px 0;
@@ -105,27 +110,27 @@ body {
     justify-content: space-between;
 }
 
-.logo{
+.logo {
     width: 240px;
     cursor: pointer;
 }
 
-.navbar ul li{
+.navbar ul li {
     list-style: none;
     display: inline-block;
     margin: 0 20px;
     position: relative;
 }
 
-.navbar ul li a{
+.navbar ul li a {
     text-decoration: none;
     color: white;
     text-transform: uppercase;
 
 }
 
-.navbar ul li::after{
-    content:'';
+.navbar ul li::after {
+    content: '';
     height: 3px;
     width: 0;
     background: #006847;
@@ -136,12 +141,12 @@ body {
 
 }
 
-.navbar ul li:hover::after{
+.navbar ul li:hover::after {
     width: 100%;
 
 }
 
-.content{
+.content {
     width: 100%;
     position: absolute;
     top: 50%;
@@ -150,38 +155,37 @@ body {
     color: white;
 }
 
-.content h1{
+.content h1 {
     font-size: 70px;
     margin-top: 80px;
 }
 
-.title{
+.title {
     -webkit-text-stroke: 1px #fff;
     color: transparent;
-    background-image: linear-gradient(#000000, #D4AF37, #000000);
+    background-image: radial-gradient(#ffffff, #D4AF37, #E5E4E2, rgb(0, 0, 0));
     background-repeat: no-repeat;
     -webkit-background-clip: text;
-    background-position: -1500 0;
+    background-position: -2000 0;
     animation: backcolor 10s linear infinite alternate;
 }
+
 @keyframes backcolor {
-    100%{
+    100% {
         background-position: 0 0;
     }
 }
 
-.content p{
+.content p {
     margin: 20px auto;
     font-weight: 100;
     line-height: 25px;
 }
 
-.inner-container{
+.inner-container {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4)
-    0%,rgba(9, 255, 0, 0.4) 25%,rgb(255, 255, 255)
-    50%,rgb(192, 17, 17) 75%,rgba(10, 10, 10, 0.6) 100%);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(9, 255, 0, 0.4) 25%, rgb(255, 255, 255, 0.75) 50%, rgb(192, 17, 17) 75%, rgba(10, 10, 10, 0.6) 100%);
     position: absolute;
     top: 0;
     background-repeat: no-repeat;
@@ -189,15 +193,25 @@ body {
     transition: 2s;
 }
 
-.container:hover .inner-container{
+.box1 {
+    background-color: rgba(0, 0, 0, .5);
+    color: #fff;
+    width: 100px;
+    height: 100px;
+    border: 1px solid black;
+    margin: 0;
+    padding: 0;
+}
+
+.container:hover .inner-container {
     background-position: 100% 100%;
 }
 
-button{
+button {
     width: 200px;
     padding: 15px 0;
     text-align: center;
-    margin:20px 10px;
+    margin: 20px 10px;
     border-radius: 25px;
     font-weight: bold;
     border: 2px solid #006847;
@@ -208,16 +222,17 @@ button{
     overflow: hidden;
 }
 
-button:hover span{
+button:hover span {
     width: 100%;
 
 }
-button:hover{
+
+button:hover {
     border: none;
 }
 
-span{
-    background:#006847;
+span {
+    background: #006847;
     height: 100%;
     width: 0%;
     border-radius: 25px;
@@ -238,7 +253,7 @@ span{
     display: flex;
 }
 
-.footer{
+.footer {
     background: black;
     padding: 10px 20px;
 }
