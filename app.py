@@ -113,7 +113,7 @@ def tableMenu(num):
     drinks = Menu.query.filter_by(type='drink')
     return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
-@app.route('/menu/<int:num>/<int:id>/')
+@app.route('/menu/<int:num>/<int:id>/', methods = ['POST', 'GET'])
 def menuAdd(num, id):
     if request.method == 'POST':
         order = Menu.query.get(id)
@@ -149,6 +149,14 @@ def sumPrice(orderdb):
     for order in orderdb:
         total += float(order.menu_price)
     return total
+
+@app.route('/delete/<int:number>/<int:id>/')
+def delete(number, id):
+    order_to_delete = Orders.query.get(id)
+    db.session.delete(order_to_delete)
+    db.session.commit()
+
+    return redirect('/orders/' + str(number))
 
 @app.route('/paid/<int:num>/')
 def paid(num):
