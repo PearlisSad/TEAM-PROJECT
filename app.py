@@ -28,6 +28,7 @@ class Menu(db.Model):
     price = db.Column(db.Integer, nullable=False)
     cals = db.Column(db.String(5), nullable=False)
     diet = db.Column(db.String(10))
+    soldout = db.Column(db.Boolean, default=False)
 
 
 class Admin_User(UserMixin, db.Model):
@@ -78,6 +79,9 @@ def hash(input):
 def make_session_permanent():
     session.permanent = True
     app.permanent_session_lifetime = timedelta(minutes=30)
+    
+# for flash messages
+#   def flash():
 
 # routes customer-html
 # ------------------------------------------------------------------------------
@@ -194,22 +198,27 @@ def login():
         return render_template('login-admin.html')
 
 
-@app.route('/logout/')
+@app.route('/logout/') # logout route
 @login_required
 def logout():
     logout_user()
     return render_template('logout-admin.html')
 
-@app.route('/status-waiter/')
+@app.route('/status-waiter/') # status-waiter route, show query
 @login_required
 def statuswaiter():
     orderdb = Orders.query.all()
     return render_template("status-waiter.html",orderdb = orderdb)
 
-@app.route('/status-kitchen/')
+@app.route('/status-kitchen/') # status-kitchen route
 @login_required
 def statuskitchen():
-    return render_template('status-kitchen.html')
+    orderdb = Orders.query.all()
+    # Add flash message.
+    # For when the order is ready.
+    # Add time
+    return render_template('status-kitchen.html',orderdb = orderdb) 
+
 
 # ------------------------------------------------------------------------------
 
