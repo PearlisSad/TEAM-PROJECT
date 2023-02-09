@@ -19,17 +19,19 @@
         <td><u><b>Food</b></u></td>
     </tr>
     {% for food in foods %}
-    <tr>
-        <td>{{ food.name }}</td>
-        <td>{{ food.price }}</td>
-        <td>{{ food.cals }}</td>
-        <td>{{ food.diet }}</td>
-        <td>
-            <form action="/menu/{{num}}/{{food.id}}">
-                <button type="submit">Add</button>
-            </form>
-        </td>
-    </tr>
+        {% if food.soldout == False %}
+            <tr>
+                <td>{{ food.name }}</td>
+                <td>{{ food.price }}</td>
+                <td>{{ food.cals }}</td>
+                <td>{{ food.diet }}</td>
+                <td>
+                    <form action="/menu/{{num}}/{{food.id}}">
+                        <button type="submit">Add</button>
+                    </form>
+                </td>
+            </tr>
+        {% endif %}
     {% endfor %}
     <tr>
         <td><u><b>Drinks</b></u></td>

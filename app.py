@@ -28,6 +28,7 @@ class Menu(db.Model):
     price = db.Column(db.Integer, nullable=False)
     cals = db.Column(db.String(5), nullable=False)
     diet = db.Column(db.String(10))
+    soldout = db.Column(db.Boolean, default=False)
 
 
 class Admin_User(UserMixin, db.Model):
