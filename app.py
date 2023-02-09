@@ -44,8 +44,8 @@ class Orders(db.Model):
     table_id = db.Column(db.Integer)
     menu_item = db.Column(db.String(80), nullable=False)
     menu_price = db.Column(db.String(7), nullable=False)
-    edit = db.Column(db.String(80), nullable=False)
-    status = db.Column(db.String(80), nullable=False)
+    edit = db.Column(db.String(80))
+    status = db.Column(db.String(80))
     order_time = db.Column(db.DateTime, default=datetime.utcnow)
     delivery_time = db.Column(db.DateTime)
 
@@ -103,16 +103,26 @@ def tableMenu(num):
     drinks = Menu.query.filter_by(type='drink')
     return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
-@app.route('/menu/<int:num>/<int:id>/')
+@app.route('/menu/<int:num>/<int:id>/', methods = ['POST', 'GET'])
 def menuAdd(num, id):
-    order = Menu.query.get(id)
-    orders = Orders(table_id = num, menu_item = order.name, menu_price = order.price)
-    db.session.add(orders)
-    db.session.commit()
-
-    foods = Menu.query.filter_by(type='food')
-    drinks = Menu.query.filter_by(type='drink')
-    return render_template('menu.html', foods=foods, drinks=drinks, num = num)
+    
+    if request.method == 'POST':
+        order = Menu.query.get(id)
+        if order.type == 'food':
+            food_edit = request.form['food_edit']
+            orders = Orders(table_id = num, menu_item = order.name, menu_price = order.price, edit = food_edit)
+            db.session.add(orders)
+            db.session.commit()
+        else:
+            drink_edit = request.form['drink_edit']
+            orders = Orders(table_id = num, menu_item = order.name, menu_price = order.price, edit = drink_edit)
+            db.session.add(orders)
+            db.session.commit()
+        return redirect('/menu/' + str(num))
+    else:
+        foods = Menu.query.filter_by(type='food')
+        drinks = Menu.query.filter_by(type='drink')
+        return render_template('menu.html', foods=foods, drinks=drinks, num = num)
 
 @app.route('/orders/<int:num>/')
 def orders(num):

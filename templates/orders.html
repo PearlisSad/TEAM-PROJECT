@@ -11,12 +11,14 @@
         <tr>
             <th>Name</th>
             <th>Price (£)</th>
+            <th>Edits</th>
             <th></th>
         </tr>
         {% for o in orderdb%}
         <tr>
             <td>{{ o.menu_item }}</td>
             <td>{{ o.menu_price }}</td>
+            <td>{{ o.edit }}</td>
             <td>
                 <form action="/delete/{{num}}/{{o.id}}">
                     <button type="submit">Delete</button>
