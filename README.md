@@ -2,8 +2,7 @@
 
 This project uses Flask
 
-install flask using `pip install flask`, `pip install flask-sqlalchemy` and 'pip install flask_login'.
-install cryptography.fernet using `pip install cryptography`
+install flask using `pip install flask`, `pip install flask-sqlalchemy`, `pip install flask_login` and `pip install selenium`.
 
 run tests with `python -m unittest test.<<insert test name>>`
 

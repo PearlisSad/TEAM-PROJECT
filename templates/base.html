@@ -2,33 +2,42 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-  <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
   <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='favicon.ico')}}">
   <title>{% block title %}{% endblock %} - Oaxaca</title>
 </head>
 
 <body>
-    <!-- Header banner-->
-    <div class="header">
-      <div class="inner_header">
-        <div class="logo_container">
-          <img src="{{url_for('static', filename='logo.png')}}" alt="Oaxaca">
-        </div>
-        <ul class="navigation">
-          <a href="/"><li>Home</li></a>
-          <a href="/about"><li>About</li></a>
-          <a href="/menu"><li>Menu</li></a>
-        </ul>
+  <!-- Header banner-->
+  <div class="header" id="navbar">
+    <div class="inner_header">
+      <div class="logo_container">
+        <img src="{{url_for('static', filename='logo.png')}}" alt="Oaxaca">
       </div>
+      <ul class="navigation">
+        <a href="/">
+          <li>Home</li>
+        </a>
+        <a href="/about">
+          <li>About</li>
+        </a>
+        <a href="/menu">
+          <li>Menu</li>
+        </a>
+      </ul>
     </div>
+  </div>
 
   <div id="content">
     {% block content %}{% endblock %}
   </div>
 
   <div id="footer">
-    {% block footer %}
-    &copy; Copyright 2023 by <a href="/about">Group 29</a>.
-    {% endblock %}
+    <footer>
+      {% block footer %}
+      &copy; Copyright 2023 by <a href="/about">Group 29</a>.
+      {% endblock %}
+    </footer>
   </div>
 </body>
