@@ -137,6 +137,15 @@ def paid(num):
 
     return redirect('/status-waiter/')
 
+
+@app.route('/cancel/<int:num>/')
+def cancel(num):
+    orderdb = Orders.query.filter_by(id = num).first()
+    db.session.delete(orderdb)
+    db.session.commit()
+
+    return redirect('/status-waiter/')
+
 # html admin-login
 # ------------------------------------------------------------------------------
 
