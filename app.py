@@ -48,6 +48,7 @@ class Orders(db.Model):
     menu_price = db.Column(db.String(7), nullable=False)
     order_time = db.Column(db.DateTime, default=datetime.utcnow)
     delivery_time = db.Column(db.DateTime)
+    complete = db.Column(db.Boolean, default=False)
 
 
 def __repr__(self):
