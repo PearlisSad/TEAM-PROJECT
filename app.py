@@ -44,6 +44,8 @@ class Orders(db.Model):
     table_id = db.Column(db.Integer)
     menu_item = db.Column(db.String(80), nullable=False)
     menu_price = db.Column(db.String(7), nullable=False)
+    edit = db.Column(db.String(80), nullable=False)
+    status = db.Column(db.String(80), nullable=False)
     order_time = db.Column(db.DateTime, default=datetime.utcnow)
     delivery_time = db.Column(db.DateTime)
 
