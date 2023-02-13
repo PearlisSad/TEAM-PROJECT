@@ -24,6 +24,11 @@
                 <button>Paid</button>
             </form>
         </td>
+        <td> 
+            <form action="/cancel/{{order.id}}" method="GET">
+                <button>Cancel</button>
+            </form>
+        </td>
     </tr>
     {% endfor %}
 </table>

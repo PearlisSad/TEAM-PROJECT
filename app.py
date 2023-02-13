@@ -28,6 +28,7 @@ class Menu(db.Model):
     price = db.Column(db.Integer, nullable=False)
     cals = db.Column(db.String(5), nullable=False)
     diet = db.Column(db.String(10))
+    soldout = db.Column(db.Boolean, default=False)
 
 
 class Admin_User(UserMixin, db.Model):
@@ -160,6 +161,15 @@ def delete(number, id):
 
 @app.route('/paid/<int:num>/')
 def paid(num):
+    orderdb = Orders.query.filter_by(id = num).first()
+    db.session.delete(orderdb)
+    db.session.commit()
+
+    return redirect('/status-waiter/')
+
+
+@app.route('/cancel/<int:num>/')
+def cancel(num):
     orderdb = Orders.query.filter_by(id = num).first()
     db.session.delete(orderdb)
     db.session.commit()
