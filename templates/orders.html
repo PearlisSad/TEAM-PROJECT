@@ -5,18 +5,30 @@
 
     <h1>Orders</h1>
 
-    <h2>Table {{num}}</h2>
+    <h2 id="table_number">Table {{num}}</h2>
 
-    {% for order in orderdb%}
-        
-        
-        <h3>{{order.menu_item}}, {{order.menu_price}}</h3>
-        <div></div>
-    
-        
-    {% endfor %}
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Price (£)</th>
+            <th>Edits</th>
+            <th></th>
+        </tr>
+        {% for o in orderdb%}
+        <tr>
+            <td>{{ o.menu_item }}</td>
+            <td>{{ o.menu_price }}</td>
+            <td>{{ o.edit }}</td>
+            <td>
+                <form action="/delete/{{num}}/{{o.id}}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
 
-    <p> Number of Items - {{count}}</p>
+    <p id="items"> Number of Items - {{count}}</p>
 
     <p> Total Price - {{total}}</p>
 
