@@ -19,17 +19,22 @@
         <td><u><b>Food</b></u></td>
     </tr>
     {% for food in foods %}
-    <tr>
-        <td>{{ food.name }}</td>
-        <td>{{ food.price }}</td>
-        <td>{{ food.cals }}</td>
-        <td>{{ food.diet }}</td>
-        <td>
-            <form action="/menu/{{num}}/{{food.id}}">
-                <button type="submit">Add</button>
-            </form>
-        </td>
-    </tr>
+        {% if food.soldout == False %}
+            <tr>
+                <td>{{ food.name }}</td>
+                <td>{{ food.price }}</td>
+                <td>{{ food.cals }}</td>
+                <td>{{ food.diet }}</td>
+                <form action = '/menu/{{num}}/{{food.id}}/' method = 'POST'>
+            <td>
+                <input type="text" name="food_edit" id="food_edit">
+            </td>
+            <td>
+                                <button type="submit">Add</button>
+                    </td>
+        </form>
+                    </tr>
+        {% endif %}
     {% endfor %}
     <tr>
         <td><u><b>Drinks</b></u></td>
@@ -40,16 +45,19 @@
         <td>{{ drink.price }}</td>
         <td>{{ drink.cals }}</td>
         <td>{{ drink.diet }}</td>
-        <td>
-            <form action="/menu/{{num}}/{{drink.id}}">
+        <form action = '/menu/{{num}}/{{drink.id}}/' method = 'POST'>
+            <td>
+                <input type="text" name="drink_edit" id="drink_edit">
+            </td>
+            <td>
                 <button type="submit">Add</button>
-            </form>
-        </td>
+            </td>
+        </form>
     </tr>
     {% endfor %}
 </table>
 
 <form action="/orders/{{num}}/" method="GET">
-    <button>Orders</button>
+    <button id="order_button">Orders</button>
 </form>
 {% endblock %}
