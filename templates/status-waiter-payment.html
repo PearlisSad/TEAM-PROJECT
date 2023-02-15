@@ -1,0 +1,37 @@
+<!-- all content must be inside `block content` and `endblock` -->
+{% extends 'base.html' %}
+
+<title>
+  {% block title %}
+    Waiter Status
+  {% endblock %}
+</title>
+
+{% block content %}
+  <h2>Menu</h2>
+
+  <table>
+    <tr>
+      <th>Table Num</th>
+      <th>Item</th>
+      <th>Price (£)</th>
+      <th>Paid</th>
+    </tr>
+    {% for order in orderdb %}
+      <tr>
+        <td>{{ order.table_id }}</td>
+        <td>{{ order.menu_item }}</td>
+        <td>{{ order.menu_price }}</td>
+        <td>
+          <form action="/paid/{{ order.id }}" method="GET">
+            <button>Paid</button>
+          </form>
+        </td>
+        <td>
+          <form action="/cancel/{{ order.id }}" method="GET">
+            <button>Cancel</button>
+          </form>
+        </td>
+    {% endfor %}
+  </table>
+{% endblock %}
