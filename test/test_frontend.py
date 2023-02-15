@@ -32,7 +32,7 @@ class TestStringMethods(unittest.TestCase):
         browser.find_element(By.ID, "id_username").send_keys("Tommy")
         browser.find_element(By.ID, "id_password").send_keys("password")
         browser.find_element(By.CSS_SELECTOR, "input[type='submit']").click()
-        browser.find_elements_by_tag_name('button')[0].click()
+        browser.find_elements(By.TAG_NAME, 'button')[0].click()
         browser.get('http://127.0.0.1:5000/logout')
         browser.get('http://127.0.0.1:5000/menu/3678')
 
