@@ -258,6 +258,7 @@ def editmenu_delete(id):
 @login_required
 def editmenu_add():
     item_name = request.form['item_name']
+    item_type = request.form['type']
     item_price = request.form['price']
     item_calories = request.form['calories']
     item_diet = ""
@@ -267,7 +268,7 @@ def editmenu_add():
     if request.form.get('alcohol'):
         item_diet += "18+"
 
-    item = Menu(name = item_name, type = "food", price = item_price, cals = item_calories, diet = item_diet)
+    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet)
     db.session.add(item)
     db.session.commit()
 
