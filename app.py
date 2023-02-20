@@ -225,7 +225,7 @@ def login():
 @login_required
 def logout():
     logout_user()
-    return render_template('logout-admin.html')
+    return redirect('/')
 
 @app.route('/status-waiter/')
 @login_required
