@@ -260,7 +260,14 @@ def editmenu_add():
     item_name = request.form['item_name']
     item_price = request.form['price']
     item_calories = request.form['calories']
-    item = Menu(name = item_name, type = "food", price = item_price, cals = item_calories, diet = "")
+    item_diet = ""
+
+    if request.form.get('vegan'):
+        item_diet += "Ve, "
+    if request.form.get('alcohol'):
+        item_diet += "18+"
+
+    item = Menu(name = item_name, type = "food", price = item_price, cals = item_calories, diet = item_diet)
     db.session.add(item)
     db.session.commit()
 
