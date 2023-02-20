@@ -7,26 +7,8 @@
 
 <h2>Menu</h2>
 
-<script>
-function vegan() {
-    divs = document.getElementsByTagName("tr");
-    box = document.getElementById("vegan").checked
-
-    for (let x = 1; x < divs.length; x++) {
-        const div = divs[x];
-        const content = div.textContent.trim();
-      
-        if (content.indexOf("Ve") == -1) {
-            div.style.display = 'none';
-        } 
-        if(!box) {
-            div.style.display = 'table-row';
-        }
-    }
-}
-</script>
-
-<input id="vegan" type="checkbox" onchange="vegan()">Vegan</input>
+<input id="vegan" type="checkbox" onchange="filter()"> Vegan</input>
+<input id="alcohol" type="checkbox" onchange="filter()"> Alcohol Free</input>
 
 <table>
     <tr>
