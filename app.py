@@ -245,6 +245,15 @@ def editmenu():
     drinks = Menu.query.filter_by(type='drink')
     return render_template('edit-menu.html', foods=foods, drinks=drinks)
 
+@app.route('/edit-menu/delete/<int:id>/', methods=['POST'])
+@login_required
+def editmenu_delete(id):
+    item_to_delete = Menu.query.get(id)
+    db.session.delete(item_to_delete)
+    db.session.commit()
+
+    return redirect('/edit-menu/')
+
 # ------------------------------------------------------------------------------
 
 if __name__ == '__main__':

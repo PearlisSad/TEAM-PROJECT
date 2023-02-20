@@ -5,10 +5,7 @@
 
 {% block content %}
 
-<h2>Menu</h2>
-
-<input id="vegan" type="checkbox" onchange="filter()"> Vegan</input>
-<input id="alcohol" type="checkbox" onchange="filter()"> Alcohol Free</input>
+<h2>Edit Menu</h2>
 
 <table>
     <tr>
@@ -29,12 +26,9 @@
                 <td>{{ food.price }}</td>
                 <td>{{ food.cals }}</td>
                 <td>{{ food.diet }}</td>
-                <form action = '/menu/{{num}}/{{food.id}}/' method = 'POST'>
-            <td>
-                <input type="text" name="food_edit" id="food_edit">
-            </td>
-            <td>
-                                <button type="submit">Add</button>
+                <form action = '/edit-menu/delete/{{food.id}}/' method = 'POST'>
+                    <td>
+                        <button type="submit">Delete</button>
                     </td>
         </form>
                     </tr>
@@ -50,12 +44,9 @@
         <td>{{ drink.price }}</td>
         <td>{{ drink.cals }}</td>
         <td>{{ drink.diet }}</td>
-        <form action = '/menu/{{num}}/{{drink.id}}/' method = 'POST'>
+        <form action = '/edit-menu/delete/{{drink.id}}/' method = 'POST'>
             <td>
-                <input type="text" name="drink_edit" id="drink_edit">
-            </td>
-            <td>
-                <button type="submit">Add</button>
+                <button type="submit">Delete</button>
             </td>
         </form>
     </tr>
