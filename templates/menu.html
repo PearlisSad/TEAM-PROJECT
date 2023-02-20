@@ -7,6 +7,27 @@
 
 <h2>Menu</h2>
 
+<script>
+function vegan() {
+    divs = document.getElementsByTagName("tr");
+    box = document.getElementById("vegan").checked
+
+    for (let x = 1; x < divs.length; x++) {
+        const div = divs[x];
+        const content = div.textContent.trim();
+      
+        if (content.indexOf("Ve") == -1) {
+            div.style.display = 'none';
+        } 
+        if(!box) {
+            div.style.display = 'table-row';
+        }
+    }
+}
+</script>
+
+<input id="vegan" type="checkbox" onchange="vegan()">Vegan</input>
+
 <table>
     <tr>
         <th>Name</th>
@@ -20,6 +41,7 @@
     </tr>
     {% for food in foods %}
         {% if food.soldout == False %}
+        <div class="item">
             <tr>
                 <td>{{ food.name }}</td>
                 <td>{{ food.price }}</td>
@@ -34,6 +56,7 @@
                     </td>
         </form>
                     </tr>
+        </div>            
         {% endif %}
     {% endfor %}
     <tr>
