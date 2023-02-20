@@ -238,6 +238,13 @@ def statuswaiter():
 def statuskitchen():
     return render_template('status-kitchen.html')
 
+@app.route('/edit-menu/')
+@login_required
+def editmenu():
+    foods = Menu.query.filter_by(type='food')
+    drinks = Menu.query.filter_by(type='drink')
+    return render_template('edit-menu.html', foods=foods, drinks=drinks)
+
 # ------------------------------------------------------------------------------
 
 if __name__ == '__main__':
