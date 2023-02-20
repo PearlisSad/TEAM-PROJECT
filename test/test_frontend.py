@@ -36,6 +36,23 @@ class TestStringMethods(unittest.TestCase):
         browser.get('http://127.0.0.1:5000/logout')
         browser.get('http://127.0.0.1:5000/menu/3678')
 
+    def test_menu(self):
+        browser.get('http://127.0.0.1:5000/login')
+        browser.find_element(By.ID, "id_username").send_keys("Tommy")
+        browser.find_element(By.ID, "id_password").send_keys("password")
+        browser.find_element(By.CSS_SELECTOR, "input[type='submit']").click() 
+        browser.get('http://127.0.0.1:5000/edit-menu')
+
+        browser.find_element(By.ID, "item_name").send_keys("Fish and Chips")
+        browser.find_element(By.ID, "price").send_keys("ao10.55")
+        browser.find_element(By.ID, "calories").send_keys("995")
+        browser.find_element(By.ID, "order_button").click()
+        assert "ao10.55" in browser.find_elements(By.TAG_NAME, 'table')[0].text
+        
+
+
+
+
 
     def test_buttons(self):
         None
