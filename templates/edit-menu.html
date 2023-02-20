@@ -53,7 +53,12 @@
     {% endfor %}
 </table>
 
-<form action="/orders/{{num}}/" method="GET">
-    <button id="order_button">Orders</button>
+<form action="/edit-menu/add/" method="post">
+    <input type="text" name="item_name" id="item_name" placeholder="name">
+    <input type="text" name="price" id="price" placeholder="price">
+    <input type="text" name="calories" id="calories" placeholder="calories">
+    <input type="checkbox" name="vegan" id="vegan"> Vegan</input>
+    <input type="checkbox" name="alcohol" id="alcohol"> Alcohol</input>
+    <button id="order_button">Add Item</button>
 </form>
 {% endblock %}

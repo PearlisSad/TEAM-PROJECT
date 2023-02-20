@@ -254,6 +254,18 @@ def editmenu_delete(id):
 
     return redirect('/edit-menu/')
 
+@app.route('/edit-menu/add/', methods=['POST'])
+@login_required
+def editmenu_add():
+    item_name = request.form['item_name']
+    item_price = request.form['price']
+    item_calories = request.form['calories']
+    item = Menu(name = item_name, type = "food", price = item_price, cals = item_calories, diet = "")
+    db.session.add(item)
+    db.session.commit()
+
+    return redirect('/edit-menu/')
+
 # ------------------------------------------------------------------------------
 
 if __name__ == '__main__':
