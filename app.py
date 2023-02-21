@@ -254,6 +254,16 @@ def editmenu_delete(id):
 
     return redirect('/edit-menu/')
 
+@app.route('/edit-menu/soldout/<int:id>/',methods=['POST'])
+@login_required
+def editmenu_soldout(id):
+    menudb = Menu.query.get(id)
+    menudb.soldout = "true"
+    db.session.commit()
+
+    return redirect('/edit-menu/')
+
+
 @app.route('/edit-menu/add/', methods=['POST'])
 @login_required
 def editmenu_add():

@@ -13,13 +13,13 @@
         <th>Price (£)</th>
         <th>Calories(kCal)</th>
         <th>Dietary Info</th>
-        <th>Add To Order</th>
+        <th>Delete item</th>
+        <th>Sold out</th>
     </tr>
     <tr>
         <td><u><b>Food</b></u></td>
     </tr>
     {% for food in foods %}
-        {% if food.soldout == "false" %}
         <div class="item">
             <tr>
                 <td>{{ food.name }}</td>
@@ -30,16 +30,19 @@
                     <td>
                         <button type="submit">Delete</button>
                     </td>
-        </form>
-                    </tr>
+                </form>
+                <form action = '/edit-menu/soldout/{{food.id}}/' method='POST'>
+                    <td>
+                        <button type="submit">Sold_out</button>
+                    </td>
+                </form>
+                </tr>
         </div>            
-        {% endif %}
     {% endfor %}
     <tr>
         <td><u><b>Drinks</b></u></td>
     </tr>
     {% for drink in drinks %}
-        {% if drink.soldout == "false" %}
         <tr>
             <td>{{ drink.name }}</td>
             <td>{{ drink.price }}</td>
@@ -50,8 +53,12 @@
                     <button type="submit">Delete</button>
                 </td>
             </form>
+            <form action = '/edit-menu/soldout/{{drink.id}}/' method='POST'>
+                <td>
+                    <button type="submit">Sold_out</button>
+                </td>
+            </form>
         </tr>
-        {% endif %}
     {% endfor %}
 </table>
 
