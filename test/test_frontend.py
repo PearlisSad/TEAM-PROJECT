@@ -26,13 +26,13 @@ class TestStringMethods(unittest.TestCase):
         browser.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
         browser.find_element(By.ID, "order_button").click()
         assert "3678" in browser.find_element(By.ID, "table_number").text
-        assert "1" in browser.find_element(By.ID, "items").text
+        assert "1" in browser.find_element(By.ID, "total_items").text
 
         browser.get('http://127.0.0.1:5000/login')
         browser.find_element(By.ID, "id_username").send_keys("Tommy")
         browser.find_element(By.ID, "id_password").send_keys("password")
         browser.find_element(By.CSS_SELECTOR, "input[type='submit']").click()
-        browser.get('http://127.0.0.1:5000/login')
+        browser.get('http://127.0.0.1:5000/status-waiter')
         browser.find_elements(By.TAG_NAME, 'button')[0].click()
         browser.get('http://127.0.0.1:5000/logout')
         browser.get('http://127.0.0.1:5000/menu/3678')

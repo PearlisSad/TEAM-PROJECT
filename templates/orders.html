@@ -28,9 +28,9 @@
         {% endfor %}
     </table>
 
-    <p id="items"> Number of Items - {{count}}</p>
+    <p id="total_items"> Number of Items - {{count}}</p>
 
-    <p> Total Price - {{total}}</p>
+    <p id="price"> Total Price - {{total}}</p>
 
     <form action="/menu/{{num}}" method="GET">
         <button>Back To Menu</button>

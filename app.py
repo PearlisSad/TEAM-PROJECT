@@ -179,6 +179,14 @@ def sumPrice(orderdb):
         total += float(order.menu_price)
     return total
 
+@app.route('/delete/<int:number>/<int:id>/')
+def delete(number, id):
+    order_to_delete = Orders.query.get(id)
+    db.session.delete(order_to_delete)
+    db.session.commit()
+
+    return redirect('/orders/' + str(number))
+
 
 @app.route('/paid/<int:num>/')
 def paid(num):
@@ -186,7 +194,7 @@ def paid(num):
     orderdb.status = "paid"
     db.session.commit()
 
-    return redirect('/status-waiter-payment/')
+    return redirect('/status-waiter/')
 
 
 @app.route('/cancel/<int:num>/')
