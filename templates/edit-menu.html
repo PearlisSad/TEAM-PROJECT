@@ -13,13 +13,14 @@
         <th>Price (£)</th>
         <th>Calories(kCal)</th>
         <th>Dietary Info</th>
-        <th>Add To Order</th>
+        <th>Delete item</th>
+        <th>Sold out</th>
+        <th>Status</th>
     </tr>
     <tr>
         <td><u><b>Food</b></u></td>
     </tr>
     {% for food in foods %}
-        {% if food.soldout == False %}
         <div class="item">
             <tr>
                 <td>{{ food.name }}</td>
@@ -30,26 +31,37 @@
                     <td>
                         <button type="submit">Delete</button>
                     </td>
-        </form>
-                    </tr>
+                </form>
+                <form action = '/edit-menu/soldout/{{food.id}}/' method='POST'>
+                    <td>
+                        <button type="submit">Sold_out</button>
+                    </td>
+                </form>
+                <td>{{ food.soldout }}</td>
+                </tr>
         </div>            
-        {% endif %}
     {% endfor %}
     <tr>
         <td><u><b>Drinks</b></u></td>
     </tr>
     {% for drink in drinks %}
-    <tr>
-        <td>{{ drink.name }}</td>
-        <td>{{ drink.price }}</td>
-        <td>{{ drink.cals }}</td>
-        <td>{{ drink.diet }}</td>
-        <form action = '/edit-menu/delete/{{drink.id}}/' method = 'POST'>
-            <td>
-                <button type="submit">Delete</button>
-            </td>
-        </form>
-    </tr>
+        <tr>
+            <td>{{ drink.name }}</td>
+            <td>{{ drink.price }}</td>
+            <td>{{ drink.cals }}</td>
+            <td>{{ drink.diet }}</td>
+            <form action = '/edit-menu/delete/{{drink.id}}/' method = 'POST'>
+                <td>
+                    <button type="submit">Delete</button>
+                </td>
+            </form>
+            <form action = '/edit-menu/soldout/{{drink.id}}/' method='POST'>
+                <td>
+                    <button type="submit">Sold_out</button>
+                </td>
+            </form>
+            <td>{{ drink.soldout }}</td>
+        </tr>
     {% endfor %}
 </table>
 

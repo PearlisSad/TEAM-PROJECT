@@ -28,7 +28,7 @@ class Menu(db.Model):
     price = db.Column(db.Integer, nullable=False)
     cals = db.Column(db.String(5), nullable=False)
     diet = db.Column(db.String(10))
-    soldout = db.Column(db.Boolean, default=False)
+    soldout = db.Column(db.String(10), nullable=False)
 
 
 class Admin_User(UserMixin, db.Model):
@@ -254,6 +254,16 @@ def editmenu_delete(id):
 
     return redirect('/edit-menu/')
 
+@app.route('/edit-menu/soldout/<int:id>/',methods=['POST'])
+@login_required
+def editmenu_soldout(id):
+    menudb = Menu.query.get(id)
+    menudb.soldout = "true"
+    db.session.commit()
+
+    return redirect('/edit-menu/')
+
+
 @app.route('/edit-menu/add/', methods=['POST'])
 @login_required
 def editmenu_add():
@@ -268,7 +278,7 @@ def editmenu_add():
     if request.form.get('alcohol'):
         item_diet += "18+"
 
-    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet)
+    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet, soldout="false")
     db.session.add(item)
     db.session.commit()
 

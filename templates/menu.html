@@ -22,7 +22,7 @@
         <td><u><b>Food</b></u></td>
     </tr>
     {% for food in foods %}
-        {% if food.soldout == False %}
+        {% if food.soldout == 'false' %}
         <div class="item">
             <tr>
                 <td>{{ food.name }}</td>
