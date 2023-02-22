@@ -137,16 +137,28 @@ def tableMenu(num):
     return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
 
-@app.route('/menu/<int:num>/<int:id>/')
+@app.route('/menu/<int:num>/<int:id>/', methods=['POST', 'GET'])
 def menuAdd(num, id):
-    order = Menu.query.get(id)
-    orders = Orders(table_id=num, menu_item=order.name, menu_price=order.price)
-    db.session.add(orders)
-    db.session.commit()
+    if request.method == 'POST':
+        order = Menu.query.get(id)
+        if order.type == 'food':
+            food_edit = request.form['food_edit']
+            orders = Orders(table_id=num, menu_item=order.name,
+                            menu_price=order.price, edit=food_edit, status='pending')
+            db.session.add(orders)
+            db.session.commit()
+        else:
+            drink_edit = request.form['drink_edit']
+            orders = Orders(table_id=num, menu_item=order.name,
+                            menu_price=order.price, edit=drink_edit, status='pending')
+            db.session.add(orders)
+            db.session.commit()
+        return redirect('/menu/' + str(num))
+    else:
+        foods = Menu.query.filter_by(type='food')
+        drinks = Menu.query.filter_by(type='drink')
+        return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
-    foods = Menu.query.filter_by(type='food')
-    drinks = Menu.query.filter_by(type='drink')
-    return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
 
 @app.route('/orders/<int:num>/')
@@ -183,7 +195,7 @@ def cancel(num):
     db.session.delete(orderdb)
     db.session.commit()
 
-    return redirect('/status-waiter-payment/')
+    return redirect('/status-waiter/')
 
 
 @app.route('/cook/<int:num>/')
@@ -200,33 +212,7 @@ def delivered(num):
     orderdb = Orders.query.filter_by(id=num).first()
     orderdb.status = "delivered"
     db.session.commit()
-    return redirect('/status-waiter-deliver/')
-
-
-@app.route('/cancel/<int:num>/')
-def cancel(num):
-    orderdb = Orders.query.filter_by(id = num).first()
-    db.session.delete(orderdb)
-    db.session.commit()
-
-    return redirect('/status-waiter-payment/')
-
-
-@app.route('/cook/<int:num>/')
-def cook(num):
-    orderdb = Orders.query.filter_by(id=num).first()
-    orderdb.status = "ready"
-    db.session.commit()
-
-    return redirect('/status-kitchen/')
-
-
-@app.route('/delivered/<int:num>/')
-def delivered(num):
-    orderdb = Orders.query.filter_by(id=num).first()
-    orderdb.status = "delivered"
-    db.session.commit()
-    return redirect('/status-waiter-deliver/')
+    return redirect('/status-waiter/')
 
 # html admin-login
 # ------------------------------------------------------------------------------
@@ -251,7 +237,7 @@ def login():
 
             if request_username == uname and request_password == pword:
                 login_user(user)
-                return redirect('/status-waiter-menu/')
+                return redirect('/status-waiter/')
 
             else:
                 return 'error logging in (error code:1)'
@@ -277,10 +263,12 @@ def logout():
     logout_user()
     return redirect('/')
 
-@app.route('/status-waiter-menu/')
+@app.route('/status-waiter/')
 @login_required
 def statuswaitermenu():
-    return render_template("status-waiter-menu.html")
+    pending = Orders.query.filter_by(status="pending")
+    ready = Orders.query.filter_by(status="ready")
+    return render_template("status-waiter.html", pending=pending, ready=ready)
 
 
 @app.route('/status-waiter-payment/')
