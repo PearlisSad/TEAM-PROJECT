@@ -6,10 +6,10 @@ ResetDatabase()
 #------------------------------------------------------------------------------
 
 with app.app_context():
-    item = Menu(name = "6oz Beef Burger", type = "food", price = 10.65, cals = "774", diet = "")
-    item1 = Menu(name = "Vegan Burger", type = "food", price = 9.05, cals = "678", diet = "Ve")
-    item2 = Menu(name = "Chicken Club Sandwitch", type = "food", price = 7.65, cals = "728", diet = "")
-    item3 = Menu(name = "Peroni Beer", type = "drink", price = 5.25, cals = "112", diet = "Ve, 18+")
+    item = Menu(name = "6oz Beef Burger", type = "food", price = 10.65, cals = "774", diet = "", soldout="false")
+    item1 = Menu(name = "Vegan Burger", type = "food", price = 9.05, cals = "678", diet = "Ve",soldout="false")
+    item2 = Menu(name = "Chicken Club Sandwitch", type = "food", price = 7.65, cals = "728", diet = "",soldout="false")
+    item3 = Menu(name = "Peroni Beer", type = "drink", price = 5.25, cals = "112", diet = "Ve, 18+",soldout="false")
     db.session.add(item)
     db.session.add(item1)
     db.session.add(item2)

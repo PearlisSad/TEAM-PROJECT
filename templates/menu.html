@@ -7,6 +7,9 @@
 
 <h2>Menu</h2>
 
+<input id="vegan" type="checkbox" onchange="filter()"> Vegan</input>
+<input id="alcohol" type="checkbox" onchange="filter()"> Alcohol Free</input>
+
 <table>
     <tr>
         <th>Name</th>
@@ -19,7 +22,8 @@
         <td><u><b>Food</b></u></td>
     </tr>
     {% for food in foods %}
-        {% if food.soldout == False %}
+        {% if food.soldout == 'false' %}
+        <div class="item">
             <tr>
                 <td>{{ food.name }}</td>
                 <td>{{ food.price }}</td>
@@ -34,6 +38,7 @@
                     </td>
         </form>
                     </tr>
+        </div>            
         {% endif %}
     {% endfor %}
     <tr>

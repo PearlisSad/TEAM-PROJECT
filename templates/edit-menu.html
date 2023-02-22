@@ -1,0 +1,80 @@
+<!-- all content must be inside `block content` and `endblock`-->
+{% extends "base-admin.html" %}
+
+<title>{% block title %}Edit Menu{% endblock %}</title>
+
+{% block content %}
+
+<h2>Edit Menu</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Price (£)</th>
+        <th>Calories(kCal)</th>
+        <th>Dietary Info</th>
+        <th>Delete item</th>
+        <th>Sold out</th>
+        <th>Status</th>
+    </tr>
+    <tr>
+        <td><u><b>Food</b></u></td>
+    </tr>
+    {% for food in foods %}
+        <div class="item">
+            <tr>
+                <td>{{ food.name }}</td>
+                <td>{{ food.price }}</td>
+                <td>{{ food.cals }}</td>
+                <td>{{ food.diet }}</td>
+                <form action = '/edit-menu/delete/{{food.id}}/' method = 'POST'>
+                    <td>
+                        <button type="submit">Delete</button>
+                    </td>
+                </form>
+                <form action = '/edit-menu/soldout/{{food.id}}/' method='POST'>
+                    <td>
+                        <button type="submit">Sold_out</button>
+                    </td>
+                </form>
+                <td>{{ food.soldout }}</td>
+                </tr>
+        </div>            
+    {% endfor %}
+    <tr>
+        <td><u><b>Drinks</b></u></td>
+    </tr>
+    {% for drink in drinks %}
+        <tr>
+            <td>{{ drink.name }}</td>
+            <td>{{ drink.price }}</td>
+            <td>{{ drink.cals }}</td>
+            <td>{{ drink.diet }}</td>
+            <form action = '/edit-menu/delete/{{drink.id}}/' method = 'POST'>
+                <td>
+                    <button type="submit">Delete</button>
+                </td>
+            </form>
+            <form action = '/edit-menu/soldout/{{drink.id}}/' method='POST'>
+                <td>
+                    <button type="submit">Sold_out</button>
+                </td>
+            </form>
+            <td>{{ drink.soldout }}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<form action="/edit-menu/add/" method="post">
+    <input type="text" name="item_name" id="item_name" placeholder="name">
+    <select name="type" id="type">
+        <option value="food">Food</option>
+        <option value="drink">Drink</option>
+      </select>
+    <input type="text" name="price" id="price" placeholder="price">
+    <input type="text" name="calories" id="calories" placeholder="calories">
+    <input type="checkbox" name="vegan" id="vegan"> Vegan</input>
+    <input type="checkbox" name="alcohol" id="alcohol"> Alcohol</input>
+    <button id="order_button">Add Item</button>
+</form>
+{% endblock %}

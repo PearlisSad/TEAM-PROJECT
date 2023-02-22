@@ -21,7 +21,7 @@ db.init_app(app)
 # for menu table
 # ------------------------------------------------------------------------------
 
-# FOr the food menu table
+# For the food menu table
 class Menu(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(120), nullable=False)
@@ -29,9 +29,7 @@ class Menu(db.Model):
     price = db.Column(db.Integer, nullable=False)
     cals = db.Column(db.String(5), nullable=False)
     diet = db.Column(db.String(10))
-    soldout = db.Column(db.Boolean, default=False)
-
-# For login table
+    soldout = db.Column(db.String(10), nullable=False)
 
 
 class Admin_User(UserMixin, db.Model):
@@ -139,27 +137,16 @@ def tableMenu(num):
     return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
 
-@app.route('/menu/<int:num>/<int:id>/', methods=['POST', 'GET'])
+@app.route('/menu/<int:num>/<int:id>/')
 def menuAdd(num, id):
-    if request.method == 'POST':
-        order = Menu.query.get(id)
-        if order.type == 'food':
-            food_edit = request.form['food_edit']
-            orders = Orders(table_id=num, menu_item=order.name,
-                            menu_price=order.price, edit=food_edit, status='pending')
-            db.session.add(orders)
-            db.session.commit()
-        else:
-            drink_edit = request.form['drink_edit']
-            orders = Orders(table_id=num, menu_item=order.name,
-                            menu_price=order.price, edit=drink_edit, status='pending')
-            db.session.add(orders)
-            db.session.commit()
-        return redirect('/menu/' + str(num))
-    else:
-        foods = Menu.query.filter_by(type='food')
-        drinks = Menu.query.filter_by(type='drink')
-        return render_template('menu.html', foods=foods, drinks=drinks, num=num)
+    order = Menu.query.get(id)
+    orders = Orders(table_id=num, menu_item=order.name, menu_price=order.price)
+    db.session.add(orders)
+    db.session.commit()
+
+    foods = Menu.query.filter_by(type='food')
+    drinks = Menu.query.filter_by(type='drink')
+    return render_template('menu.html', foods=foods, drinks=drinks, num=num)
 
 
 @app.route('/orders/<int:num>/')
@@ -173,23 +160,12 @@ def orders(num):
     return render_template('orders.html', num=num, orderdb=orderdb, count=count, total=total)
 
 
+
 def sumPrice(orderdb):
     total = 0
     for order in orderdb:
         total += float(order.menu_price)
     return total
-
-
-@app.route('/delete/<int:number>/<int:id>/')
-def delete(number, id):
-    order_to_delete = Orders.query.get(id)
-    db.session.delete(order_to_delete)
-    db.session.commit()
-
-    return redirect('/orders/' + str(number))
-
-# status functions
-# ==============================================================================
 
 
 @app.route('/paid/<int:num>/')
@@ -204,6 +180,32 @@ def paid(num):
 @app.route('/cancel/<int:num>/')
 def cancel(num):
     orderdb = Orders.query.filter_by(id=num).first()
+    db.session.delete(orderdb)
+    db.session.commit()
+
+    return redirect('/status-waiter-payment/')
+
+
+@app.route('/cook/<int:num>/')
+def cook(num):
+    orderdb = Orders.query.filter_by(id=num).first()
+    orderdb.status = "ready"
+    db.session.commit()
+
+    return redirect('/status-kitchen/')
+
+
+@app.route('/delivered/<int:num>/')
+def delivered(num):
+    orderdb = Orders.query.filter_by(id=num).first()
+    orderdb.status = "delivered"
+    db.session.commit()
+    return redirect('/status-waiter-deliver/')
+
+
+@app.route('/cancel/<int:num>/')
+def cancel(num):
+    orderdb = Orders.query.filter_by(id = num).first()
     db.session.delete(orderdb)
     db.session.commit()
 
@@ -273,7 +275,7 @@ def login():
 @login_required
 def logout():
     logout_user()
-    return render_template('logout-admin.html')
+    return redirect('/')
 
 @app.route('/status-waiter-menu/')
 @login_required
@@ -311,6 +313,52 @@ def statuswaiterdeliver():
 def statuskitchen():
     orderdb = Orders.query.filter_by(status="paid")
     return render_template('status-kitchen.html', orderdb=orderdb)
+
+@app.route('/edit-menu/')
+@login_required
+def editmenu():
+    foods = Menu.query.filter_by(type='food')
+    drinks = Menu.query.filter_by(type='drink')
+    return render_template('edit-menu.html', foods=foods, drinks=drinks)
+
+@app.route('/edit-menu/delete/<int:id>/', methods=['POST'])
+@login_required
+def editmenu_delete(id):
+    item_to_delete = Menu.query.get(id)
+    db.session.delete(item_to_delete)
+    db.session.commit()
+
+    return redirect('/edit-menu/')
+
+@app.route('/edit-menu/soldout/<int:id>/',methods=['POST'])
+@login_required
+def editmenu_soldout(id):
+    menudb = Menu.query.get(id)
+    menudb.soldout = "true"
+    db.session.commit()
+
+    return redirect('/edit-menu/')
+
+
+@app.route('/edit-menu/add/', methods=['POST'])
+@login_required
+def editmenu_add():
+    item_name = request.form['item_name']
+    item_type = request.form['type']
+    item_price = request.form['price']
+    item_calories = request.form['calories']
+    item_diet = ""
+
+    if request.form.get('vegan'):
+        item_diet += "Ve, "
+    if request.form.get('alcohol'):
+        item_diet += "18+"
+
+    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet, soldout="false")
+    db.session.add(item)
+    db.session.commit()
+
+    return redirect('/edit-menu/')
 
 # ------------------------------------------------------------------------------
 
