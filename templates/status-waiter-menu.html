@@ -1,0 +1,24 @@
+<!-- all content must be inside `block content` and `endblock` -->
+{% extends 'base.html' %}
+
+<title>
+  {% block title %}
+    Waiter Menu
+  {% endblock %}
+</title>
+
+{% block content %}
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h1>Waiter Menu</h1>
+        <a href="/status-waiter-payment">
+          <li>Payment</li>
+        </a>
+        <a href="/status-waiter-deliver">
+          <li>Deliver</li>
+        </a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

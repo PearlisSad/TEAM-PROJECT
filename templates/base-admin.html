@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{{url_for('static', filename='style-admin.css')}}">
+  <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='favicon.ico')}}">
+  <script src="{{url_for('static', filename='script.js')}}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>{% block title %}{% endblock %} - STAFF AREA</title>
+</head>
+
+<body>
+  <!-- Header banner-->
+  <div class="header" id="navbar">
+    <div class="inner_header">
+      <div class="logo_container">
+        <img src="{{url_for('static', filename='logo-admin.png')}}" alt="Oaxaca">
+      </div>
+      <ul class="navigation">
+        <a href="/">
+          <li>HOME</li>
+        </a>
+        <a href="/edit-menu">
+          <li>EDIT MENU</li>
+        </a>
+        <a href="/status-kitchen">
+          <li>KITCHEN</li>
+        </a>
+        <a href="/status-waiter">
+          <li>WAITER</li>
+        </a>
+        <a href="/logout">
+          <li id="logout-button">LOGOUT</li>
+        </a>
+      </ul>
+    </div>
+  </div>
+
+  <div id="content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <div id="footer">
+    <footer>
+      {% block footer %}
+      &copy; Copyright 2023 by <a href="/about">Group 29</a>.
+      {% endblock %}
+    </footer>
+  </div>
+</body>
