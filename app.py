@@ -51,7 +51,7 @@ class Orders(db.Model):
     menu_price = db.Column(db.String(7), nullable=False)
     edit = db.Column(db.String(80))
     status = db.Column(db.String(80))
-    order_time = db.Column(db.DateTime, default=datetime.utcnow)
+    order_time = db.Column(db.DateTime, default=datetime.utcnow().replace(microsecond=0))
     delivery_time = db.Column(db.DateTime)
 
 # After the order is complete, it will be moved to the archive table.
@@ -64,7 +64,7 @@ class Orders_archive(db.Model):
     menu_price = db.Column(db.String(7), nullable=False)
     edit = db.Column(db.String(80))
     status = db.Column(db.String(80))
-    order_time = db.Column(db.DateTime, default=datetime.utcnow)
+    order_time = db.Column(db.DateTime, default=datetime.utcnow().replace(microsecond=0))
     delivery_time = db.Column(db.DateTime)
 
 
