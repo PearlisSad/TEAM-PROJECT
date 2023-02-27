@@ -51,7 +51,7 @@ class Orders(db.Model):
     menu_price = db.Column(db.String(7), nullable=False)
     edit = db.Column(db.String(80))
     status = db.Column(db.String(80))
-    order_time = db.Column(db.DateTime, default=datetime.utcnow)
+    order_time = db.Column(db.DateTime, default=datetime.utcnow().replace(microsecond=0))
     delivery_time = db.Column(db.DateTime)
 
 # After the order is complete, it will be moved to the archive table.
@@ -64,7 +64,7 @@ class Orders_archive(db.Model):
     menu_price = db.Column(db.String(7), nullable=False)
     edit = db.Column(db.String(80))
     status = db.Column(db.String(80))
-    order_time = db.Column(db.DateTime, default=datetime.utcnow)
+    order_time = db.Column(db.DateTime, default=datetime.utcnow().replace(microsecond=0))
     delivery_time = db.Column(db.DateTime)
 
 
@@ -164,9 +164,10 @@ def menuAdd(num, id):
 @app.route('/orders/<int:num>/')
 def orders(num):
     orderdb = Orders.query.filter_by(table_id=num)
+    orderdb = orderdb.filter_by(status='pending')
 
     # count the number of items
-    count = Orders.query.filter_by(table_id=num).count()
+    count = orderdb.count()
     # sum of the prices
     total = format(sumPrice(orderdb), '.2f')
     return render_template('orders.html', num=num, orderdb=orderdb, count=count, total=total)
@@ -274,9 +275,14 @@ def logout():
 @app.route('/status-waiter/')
 @login_required
 def statuswaitermenu():
+    return render_template("status-waiter.html")
+
+@app.route('/status-waiter-inner/')
+@login_required
+def statuswaiterinner():
     pending = Orders.query.filter_by(status="pending")
     ready = Orders.query.filter_by(status="ready")
-    return render_template("status-waiter.html", pending=pending, ready=ready)
+    return render_template("status-waiter-inner.html", pending=pending, ready=ready)
 
 
 @app.route('/status-waiter-payment/')
@@ -307,8 +313,13 @@ def statuswaiterdeliver():
 @app.route('/status-kitchen/')
 @login_required
 def statuskitchen():
+    return render_template('status-kitchen.html')
+
+@app.route('/status-kitchen-inner/')
+@login_required
+def statuskitcheninner():
     orderdb = Orders.query.filter_by(status="paid")
-    return render_template('status-kitchen.html', orderdb=orderdb)
+    return render_template('status-kitchen-inner.html', orderdb=orderdb)
 
 @app.route('/edit-menu/')
 @login_required

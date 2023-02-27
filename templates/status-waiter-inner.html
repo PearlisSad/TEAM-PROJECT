@@ -1,0 +1,50 @@
+<h2 id="h2">Payment Pending</h2>
+
+<table>
+    <tr>
+        <th>Table Num</th>
+        <th>Item</th>
+        <th>Price (£)</th>
+        <th>Paid</th>
+    </tr>
+    {% for order in pending %}
+    <tr>
+        <td>{{ order.table_id}}</td>
+        <td>{{ order.menu_item }}</td>
+        <td>{{ order.menu_price }}</td>
+        <td> 
+            <form action="/paid/{{order.id}}" method="GET">
+                <button>Paid</button>
+            </form>
+        </td>
+        <td> 
+            <form action="/cancel/{{order.id}}" method="GET">
+                <button>Cancel</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table><br/>
+
+<h2>Ready to Serve</h2>
+
+<table>
+    <tr>
+        <th>Table Num</th>
+        <th>Item</th>
+        <th>Price (£)</th>
+        <th>Paid</th>
+    </tr>
+    {% for order in ready %}
+    <tr>
+        <td>{{ order.table_id}}</td>
+        <td>{{ order.menu_item }}</td>
+        <td>{{ order.menu_price }}</td>
+        <td>
+        <form action="/delivered/{{ order.id }}" method="GET">
+            <button>Delivered</button>
+          </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

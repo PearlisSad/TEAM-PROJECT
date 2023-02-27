@@ -1,0 +1,23 @@
+<h2>Orders</h2>
+
+  <table>
+    <tr>
+      <th>Table Num</th>
+      <th>Item</th>
+      <th>Price (£)</th>
+      <th>Order Times</th>
+    </tr>
+    {% for order in orderdb %}
+      <tr>
+        <td>{{ order.table_id }}</td>
+        <td>{{ order.menu_item }}</td>
+        <td>{{ order.menu_price }}</td>
+        <td>{{ order.order_time }}</td>
+        <td>
+          <form action="/cook/{{ order.id }}" method="GET">
+            <button>Ready to be served</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
