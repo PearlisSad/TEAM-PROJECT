@@ -167,7 +167,7 @@ def orders(num):
     orderdb = orderdb.filter_by(status='pending')
 
     # count the number of items
-    count = Orders.query.filter_by(table_id=num).count()
+    count = orderdb.count()
     # sum of the prices
     total = format(sumPrice(orderdb), '.2f')
     return render_template('orders.html', num=num, orderdb=orderdb, count=count, total=total)
