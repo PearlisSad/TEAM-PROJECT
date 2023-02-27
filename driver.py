@@ -70,35 +70,6 @@ def make_session_permanent():
 # routes customer-html
 # ------------------------------------------------------------------------------
 
-@app.route('/menu/<int:num>/', methods=['POST', 'GET'])
-def tableMenu(num):
-    foods = Menu.query.filter_by(type='food')
-    drinks = Menu.query.filter_by(type='drink')
-    return render_template('menu.html', foods=foods, drinks=drinks, num=num)
-
-
-@app.route('/menu/<int:num>/<int:id>/', methods=['POST', 'GET'])
-def menuAdd(num, id):
-    if request.method == 'POST':
-        order = Menu.query.get(id)
-        if order.type == 'food':
-            food_edit = request.form['food_edit']
-            orders = Orders(table_id=num, menu_item=order.name,
-                            menu_price=order.price, edit=food_edit, status='pending')
-            db.session.add(orders)
-            db.session.commit()
-        else:
-            drink_edit = request.form['drink_edit']
-            orders = Orders(table_id=num, menu_item=order.name,
-                            menu_price=order.price, edit=drink_edit, status='pending')
-            db.session.add(orders)
-            db.session.commit()
-        return redirect('/menu/' + str(num))
-    else:
-        foods = Menu.query.filter_by(type='food')
-        drinks = Menu.query.filter_by(type='drink')
-        return render_template('menu.html', foods=foods, drinks=drinks, num=num)
-
 @app.route('/orders/<int:num>/')
 def orders(num):
     orderdb = Orders.query.filter_by(table_id=num)
