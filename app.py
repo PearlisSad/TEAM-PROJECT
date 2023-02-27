@@ -4,6 +4,8 @@ from flask_login import LoginManager, UserMixin, login_required, logout_user, lo
 import hashlib as h
 from datetime import datetime, timedelta
 
+from info import info
+
 # from sql import configure_db
 # ------------------------------------------------------------------------------
 
@@ -11,6 +13,8 @@ db = SQLAlchemy()
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.secret_key = 'super secret key'
+
+app.register_blueprint(info)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -106,16 +110,6 @@ def make_session_permanent():
 
 # routes customer-html
 # ------------------------------------------------------------------------------
-
-
-@app.route('/', methods=['GET'])
-def home():
-    return render_template('home.html')
-
-
-@app.route('/about/')
-def about():
-    return render_template('about.html')
 
 
 @app.route('/menu/',  methods=['POST', 'GET'])
