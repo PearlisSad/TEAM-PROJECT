@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 
 from app.info import info
 from app.view_menu import view_menu
+from app.view_orders import view_orders
 from app.models import Menu,Orders,Orders_archive,Admin_User,db
 
 # from sql import configure_db
@@ -17,8 +18,8 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.secret_key = 'super secret key'
 
 app.register_blueprint(info)
-
 app.register_blueprint(view_menu)
+app.register_blueprint(view_orders)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -69,23 +70,6 @@ def make_session_permanent():
 
 # routes customer-html
 # ------------------------------------------------------------------------------
-
-@app.route('/orders/<int:num>/')
-def orders(num):
-    orderdb = Orders.query.filter_by(table_id=num)
-    orderdb = orderdb.filter(Orders.status != 'delivered')
-
-    # count the number of items
-    count = orderdb.count()
-    # sum of the prices
-    total = format(sumPrice(orderdb), '.2f')
-    return render_template('orders.html', num=num, orderdb=orderdb, count=count, total=total)
-
-def sumPrice(orderdb):
-    total = 0
-    for order in orderdb:
-        total += float(order.menu_price)
-    return total
 
 @app.route('/delete/<int:number>/<int:id>/')
 def delete(number, id):
