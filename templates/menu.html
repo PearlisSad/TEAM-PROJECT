@@ -14,6 +14,7 @@
 <input id="vegan" type="checkbox" onchange="filter()"> Vegan</input>
 <input id="alcohol" type="checkbox" onchange="filter()"> Alcohol Free </input>
 
+    <br><br><h3> Food</h3>
 <table class="table table-striped">
   <thead>
     <tr>
@@ -25,9 +26,6 @@
     </tr>
   </thead>
   <tbody>
-    <tr>
-        <td><u><b>Food</b></u></td>
-    </tr>
     {% for food in foods %}
         {% if food.soldout == 'false' %}
         <div class="item">
@@ -49,11 +47,21 @@
         {% endif %}
     {% endfor %}
   </tbody>
-
+</table>
   <tbody>
+
+ <br><h3> Drinks </h3>
+<table class="table table-striped">
+  <thead>
     <tr>
-        <td><u><b>Drinks</b></u></td>
+      <th scope="col">Name</th>
+      <th scope="col">Price (£)</th>
+      <th scope="col">Calories (kCal)</th>
+      <th scope="col">Dietary Info</th>
+      <th scope="col">Add To Order</th>
     </tr>
+  </thead>
+  <tbody>
     {% for drink in drinks %}
         {% if drink.soldout == 'false' %}
         <div class="item">
