@@ -164,7 +164,7 @@ def menuAdd(num, id):
 @app.route('/orders/<int:num>/')
 def orders(num):
     orderdb = Orders.query.filter_by(table_id=num)
-    orderdb = orderdb.filter_by(status='pending')
+    orderdb = orderdb.filter(Orders.status != 'delivered')
 
     # count the number of items
     count = orderdb.count()
