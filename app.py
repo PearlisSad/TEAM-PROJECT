@@ -164,6 +164,7 @@ def menuAdd(num, id):
 @app.route('/orders/<int:num>/')
 def orders(num):
     orderdb = Orders.query.filter_by(table_id=num)
+    orderdb = orderdb.filter_by(status='pending')
 
     # count the number of items
     count = Orders.query.filter_by(table_id=num).count()
@@ -274,9 +275,7 @@ def logout():
 @app.route('/status-waiter/')
 @login_required
 def statuswaitermenu():
-    pending = Orders.query.filter_by(status="pending")
-    ready = Orders.query.filter_by(status="ready")
-    return render_template("status-waiter.html", pending=pending, ready=ready)
+    return render_template("status-waiter.html")
 
 @app.route('/status-waiter-inner/')
 @login_required
@@ -314,8 +313,7 @@ def statuswaiterdeliver():
 @app.route('/status-kitchen/')
 @login_required
 def statuskitchen():
-    orderdb = Orders.query.filter_by(status="paid")
-    return render_template('status-kitchen.html', orderdb=orderdb)
+    return render_template('status-kitchen.html')
 
 @app.route('/status-kitchen-inner/')
 @login_required
