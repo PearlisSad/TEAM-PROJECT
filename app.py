@@ -4,7 +4,8 @@ from flask_login import LoginManager, UserMixin, login_required, logout_user, lo
 import hashlib as h
 from datetime import datetime, timedelta
 
-from info import info
+from app.info import info
+from app.view_menu import view_menu
 
 # from sql import configure_db
 # ------------------------------------------------------------------------------
@@ -15,6 +16,8 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.secret_key = 'super secret key'
 
 app.register_blueprint(info)
+
+app.register_blueprint(view_menu)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -111,19 +114,6 @@ def make_session_permanent():
 # routes customer-html
 # ------------------------------------------------------------------------------
 
-
-@app.route('/menu/',  methods=['POST', 'GET'])
-def menu():
-    if request.method == 'POST':
-        number = request.form['num']
-        return redirect('/menu/' + number)
-    else:
-        return render_template('table.html')
-
-# Menu for customers
-# ------------------------------------------------------------------------------
-
-
 @app.route('/menu/<int:num>/', methods=['POST', 'GET'])
 def tableMenu(num):
     foods = Menu.query.filter_by(type='food')
@@ -152,8 +142,6 @@ def menuAdd(num, id):
         foods = Menu.query.filter_by(type='food')
         drinks = Menu.query.filter_by(type='drink')
         return render_template('menu.html', foods=foods, drinks=drinks, num=num)
-
-
 
 @app.route('/orders/<int:num>/')
 def orders(num):

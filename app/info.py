@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template
 
-info = Blueprint('simple_page', __name__,
-                        template_folder='templates')
+info = Blueprint('info', __name__,
+                        template_folder='templates', static_folder='static')
 
 @info.route('/', methods=['GET'])
 def home():
