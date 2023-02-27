@@ -317,6 +317,12 @@ def statuskitchen():
     orderdb = Orders.query.filter_by(status="paid")
     return render_template('status-kitchen.html', orderdb=orderdb)
 
+@app.route('/status-kitchen-inner/')
+@login_required
+def statuskitcheninner():
+    orderdb = Orders.query.filter_by(status="paid")
+    return render_template('status-kitchen-inner.html', orderdb=orderdb)
+
 @app.route('/edit-menu/')
 @login_required
 def editmenu():
