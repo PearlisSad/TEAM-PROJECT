@@ -278,6 +278,13 @@ def statuswaitermenu():
     ready = Orders.query.filter_by(status="ready")
     return render_template("status-waiter.html", pending=pending, ready=ready)
 
+@app.route('/status-waiter-inner/')
+@login_required
+def statuswaiterinner():
+    pending = Orders.query.filter_by(status="pending")
+    ready = Orders.query.filter_by(status="ready")
+    return render_template("status-waiter-inner.html", pending=pending, ready=ready)
+
 
 @app.route('/status-waiter-payment/')
 @login_required
