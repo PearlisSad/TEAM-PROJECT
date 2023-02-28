@@ -1,6 +1,7 @@
 from driver import *
 from app.models import Menu,Admin_User
 from app.extensions import db
+from app.login import hash
 
 ResetDatabase()
 

@@ -1,7 +1,6 @@
 from flask import Flask, render_template, request, redirect, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
-import hashlib as h
 from datetime import datetime, timedelta
 
 from app.info import info
