@@ -1,5 +1,4 @@
 from flask import Blueprint, render_template, request, redirect
-from flask_sqlalchemy import SQLAlchemy
 from app.extensions import db
 from app.models import Orders,Menu
 

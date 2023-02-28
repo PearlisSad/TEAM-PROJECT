@@ -7,11 +7,11 @@ from datetime import datetime, timedelta
 from app.info import info
 from app.view_menu import view_menu
 from app.view_orders import view_orders
+from app.edit_orders import edit_orders
 from app.models import Menu,Orders,Orders_archive,Admin_User,db
 
 # from sql import configure_db
 # ------------------------------------------------------------------------------
-
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
@@ -20,6 +20,7 @@ app.secret_key = 'super secret key'
 app.register_blueprint(info)
 app.register_blueprint(view_menu)
 app.register_blueprint(view_orders)
+app.register_blueprint(edit_orders)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -68,51 +69,6 @@ def make_session_permanent():
     session.permanent = True
     app.permanent_session_lifetime = timedelta(minutes=30)
 
-# routes customer-html
-# ------------------------------------------------------------------------------
-
-@app.route('/delete/<int:number>/<int:id>/')
-def delete(number, id):
-    order_to_delete = Orders.query.get(id)
-    db.session.delete(order_to_delete)
-    db.session.commit()
-
-    return redirect('/orders/' + str(number))
-
-
-@app.route('/paid/<int:num>/')
-def paid(num):
-    orderdb = Orders.query.filter_by(id=num).first()
-    orderdb.status = "paid"
-    db.session.commit()
-
-    return redirect('/status-waiter/')
-
-
-@app.route('/cancel/<int:num>/')
-def cancel(num):
-    orderdb = Orders.query.filter_by(id=num).first()
-    db.session.delete(orderdb)
-    db.session.commit()
-
-    return redirect('/status-waiter/')
-
-
-@app.route('/cook/<int:num>/')
-def cook(num):
-    orderdb = Orders.query.filter_by(id=num).first()
-    orderdb.status = "ready"
-    db.session.commit()
-
-    return redirect('/status-kitchen/')
-
-
-@app.route('/delivered/<int:num>/')
-def delivered(num):
-    orderdb = Orders.query.filter_by(id=num).first()
-    orderdb.status = "delivered"
-    db.session.commit()
-    return redirect('/status-waiter/')
 
 # html admin-login
 # ------------------------------------------------------------------------------

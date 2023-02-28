@@ -1,7 +1,5 @@
 from flask import Blueprint, render_template, request, redirect
-from flask_sqlalchemy import SQLAlchemy
-from app.extensions import db
-from app.models import Orders,Menu
+from app.models import Orders
 
 view_orders = Blueprint('orders', __name__,
                         template_folder='templates', static_folder='static')
