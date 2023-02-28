@@ -8,7 +8,8 @@ from app.info import info
 from app.view_menu import view_menu
 from app.view_orders import view_orders
 from app.edit_orders import edit_orders
-from app.models import Menu,Orders,Orders_archive,Admin_User,db
+from app.login import user_login
+from app.models import Menu,Orders,Orders_archive,Admin_User,db, login_manager
 
 # from sql import configure_db
 # ------------------------------------------------------------------------------
@@ -21,21 +22,16 @@ app.register_blueprint(info)
 app.register_blueprint(view_menu)
 app.register_blueprint(view_orders)
 app.register_blueprint(edit_orders)
-
-login_manager = LoginManager()
-login_manager.init_app(app)
+app.register_blueprint(user_login)
 
 db.init_app(app)
-
+login_manager.init_app(app)
 
 # for menu table
 # ------------------------------------------------------------------------------
 
-
-
 def __repr__(self):
     return '<Menu %r>' % self.id
-
 
 # defines
 # ------------------------------------------------------------------------------
@@ -46,78 +42,9 @@ def ResetDatabase():
         db.drop_all()
         db.create_all()
 
-# for loading user
-
-
-@login_manager.user_loader
-def load_user(user_id):
-    return Admin_User.query.get(int(user_id))
-
-# for hashing
-
-
-def hash(input):
-    b = bytearray()
-    b.extend(map(ord, input))
-    return h.sha3_256(b).hexdigest()
-
-# for timeout
-
-
-@app.before_request
-def make_session_permanent():
-    session.permanent = True
-    app.permanent_session_lifetime = timedelta(minutes=30)
-
 
 # html admin-login
 # ------------------------------------------------------------------------------
-
-
-@app.route('/login/', methods=['POST', 'GET'])
-def login():
-
-    if request.method == 'POST':  # START OF PASSWORD HANDLING SECTION
-        request_username = request.form['username']
-        request_password = request.form['password']
-        request_password = hash(request_password)
-
-        # Finding the request_username information for query
-        user = Admin_User.query.filter_by(username=request_username).first()
-
-        type = user.type
-        uname = user.username
-        pword = user.password
-
-        if type == 'waiter':    # Scanner for type of staff member
-
-            if request_username == uname and request_password == pword:
-                login_user(user)
-                return redirect('/status-waiter/')
-
-            else:
-                return 'error logging in (error code:1)'
-
-        elif type == 'kitchen':
-
-            if request_username == uname and request_password == pword:
-                login_user(user)
-                return render_template('status-kitchen.html')
-            else:
-                return 'error logging in (error code:2)'
-
-        else:
-            return 'no such type of user'
-
-    else:
-        return render_template('login-admin.html')
-
-
-@app.route('/logout/')
-@login_required
-def logout():
-    logout_user()
-    return redirect('/')
 
 @app.route('/status-waiter/')
 @login_required
