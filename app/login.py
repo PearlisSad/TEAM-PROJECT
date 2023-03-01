@@ -48,7 +48,7 @@ def login():
                 return redirect('/status-waiter/')
 
             else:
-                return pword
+                return 'error logging in (error code:1)'
 
         elif type == 'kitchen':
 

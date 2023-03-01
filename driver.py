@@ -8,6 +8,7 @@ from app.view_menu import view_menu
 from app.view_orders import view_orders
 from app.edit_orders import edit_orders
 from app.login import user_login
+from app.waiter import waiter
 from app.models import Menu,Orders,Orders_archive,Admin_User,db, login_manager
 
 # from sql import configure_db
@@ -22,6 +23,7 @@ app.register_blueprint(view_menu)
 app.register_blueprint(view_orders)
 app.register_blueprint(edit_orders)
 app.register_blueprint(user_login)
+app.register_blueprint(waiter)
 
 db.init_app(app)
 login_manager.init_app(app)
@@ -41,46 +43,8 @@ def ResetDatabase():
         db.drop_all()
         db.create_all()
 
-
 # html admin-login
 # ------------------------------------------------------------------------------
-
-@app.route('/status-waiter/')
-@login_required
-def statuswaitermenu():
-    return render_template("status-waiter.html")
-
-@app.route('/status-waiter-inner/')
-@login_required
-def statuswaiterinner():
-    pending = Orders.query.filter_by(status="pending")
-    ready = Orders.query.filter_by(status="ready")
-    return render_template("status-waiter-inner.html", pending=pending, ready=ready)
-
-
-@app.route('/status-waiter-payment/')
-@login_required
-def statuswaiterpayment():
-    orderdb = Orders.query.filter_by(status="pending")
-
-    return render_template("status-waiter-payment.html", orderdb=orderdb)
-
-@app.route('/status-waiter-deliver/')
-@login_required
-def statuswaiterdeliver():
-    orderdb = Orders.query.filter_by(status="ready")
-    # Mirgating the completed order from Orders to Orders_archive
-    try:
-        orders_delivered = Orders.query.filter_by(status="delivered").first()
-        first_Orders_archive = Orders_archive(id=orders_delivered.id, table_id=orders_delivered.table_id, menu_item=orders_delivered.menu_item, menu_price=orders_delivered.menu_price, edit=orders_delivered.edit, status=orders_delivered.status, order_time=orders_delivered.order_time, delivery_time = orders_delivered.delivery_time)
-        db.session.add(first_Orders_archive)
-        db.session.delete(orders_delivered)
-        db.session.commit()
-    except:
-        return render_template("status-waiter-deliver.html", orderdb=orderdb)
-    
-        
-    return render_template("status-waiter-deliver.html", orderdb=orderdb)
 
 
 @app.route('/status-kitchen/')
