@@ -9,10 +9,8 @@ from app.view_orders import view_orders
 from app.edit_orders import edit_orders
 from app.login import user_login
 from app.waiter import waiter
+from app.kitchen import kitchen
 from app.models import Menu,Orders,Orders_archive,Admin_User,db, login_manager
-
-# from sql import configure_db
-# ------------------------------------------------------------------------------
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
@@ -24,6 +22,7 @@ app.register_blueprint(view_orders)
 app.register_blueprint(edit_orders)
 app.register_blueprint(user_login)
 app.register_blueprint(waiter)
+app.register_blueprint(kitchen)
 
 db.init_app(app)
 login_manager.init_app(app)
@@ -45,18 +44,6 @@ def ResetDatabase():
 
 # html admin-login
 # ------------------------------------------------------------------------------
-
-
-@app.route('/status-kitchen/')
-@login_required
-def statuskitchen():
-    return render_template('status-kitchen.html')
-
-@app.route('/status-kitchen-inner/')
-@login_required
-def statuskitcheninner():
-    orderdb = Orders.query.filter_by(status="paid")
-    return render_template('status-kitchen-inner.html', orderdb=orderdb)
 
 @app.route('/edit-menu/')
 @login_required
