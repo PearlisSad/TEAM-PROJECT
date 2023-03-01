@@ -34,7 +34,7 @@
                         like to thank everyone who has supported us and helped us grow.
                         <br>
                         <br>Have a look at some images of 3 of our branches and some snapshots
-                            of our cuisine.
+                        of our cuisine.
                     </h3>
                 </div>
             </div>
@@ -85,10 +85,10 @@
     <script>
         const swiper = new Swiper('.swiper', {
             // Optional parameters
-                autoplay: {
-                    delay: 3000,
-                    disableOnInteraction: false,
-                },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
             loop: true,
 
             // pagination
@@ -109,9 +109,7 @@
 {% endblock %}
 
 <footer>
-    <footer>
-        {% block footer %}
-        &copy; Copyright 2023 by <a href="/about">Group 29</a>.
-        {% endblock %}
-      </footer>
+    {% block footer %}
+    &copy; Copyright 2023 by <a href="/about">Group 29</a>.
+    {% endblock %}
 </footer>
