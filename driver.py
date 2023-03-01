@@ -10,6 +10,7 @@ from app.edit_orders import edit_orders
 from app.login import user_login
 from app.waiter import waiter
 from app.kitchen import kitchen
+from app.edit_menu import edit_menu
 from app.models import Menu,Orders,Orders_archive,Admin_User,db, login_manager
 
 app = Flask(__name__)
@@ -23,76 +24,19 @@ app.register_blueprint(edit_orders)
 app.register_blueprint(user_login)
 app.register_blueprint(waiter)
 app.register_blueprint(kitchen)
+app.register_blueprint(edit_menu)
 
 db.init_app(app)
 login_manager.init_app(app)
 
-# for menu table
-# ------------------------------------------------------------------------------
-
 def __repr__(self):
     return '<Menu %r>' % self.id
-
-# defines
-# ------------------------------------------------------------------------------
 
 # for resetting the datbase context
 def ResetDatabase():
     with app.app_context():
         db.drop_all()
         db.create_all()
-
-# html admin-login
-# ------------------------------------------------------------------------------
-
-@app.route('/edit-menu/')
-@login_required
-def editmenu():
-    foods = Menu.query.filter_by(type='food')
-    drinks = Menu.query.filter_by(type='drink')
-    return render_template('edit-menu.html', foods=foods, drinks=drinks)
-
-@app.route('/edit-menu/delete/<int:id>/', methods=['POST'])
-@login_required
-def editmenu_delete(id):
-    item_to_delete = Menu.query.get(id)
-    db.session.delete(item_to_delete)
-    db.session.commit()
-
-    return redirect('/edit-menu/')
-
-@app.route('/edit-menu/soldout/<int:id>/',methods=['POST'])
-@login_required
-def editmenu_soldout(id):
-    menudb = Menu.query.get(id)
-    menudb.soldout = "true"
-    db.session.commit()
-
-    return redirect('/edit-menu/')
-
-
-@app.route('/edit-menu/add/', methods=['POST'])
-@login_required
-def editmenu_add():
-    item_name = request.form['item_name']
-    item_type = request.form['type']
-    item_price = request.form['price']
-    item_calories = request.form['calories']
-    item_diet = ""
-
-    if request.form.get('vegan'):
-        item_diet += "Ve, "
-    if request.form.get('alcohol'):
-        item_diet += "18+"
-
-    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet, soldout="false")
-    db.session.add(item)
-    db.session.commit()
-
-    return redirect('/edit-menu/')
-
-# ------------------------------------------------------------------------------
-
 
 if __name__ == '__main__':
     app.run(debug=True)
