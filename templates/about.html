@@ -1,5 +1,4 @@
 <!-- all content must be inside `block content` and `endblock`-->
-
 <title>{% block title %}About - Oaxaca{% endblock %}</title>
 
 {% block content %}
@@ -32,10 +31,34 @@
                     <h3>Our restaurant, Oaxaca, started in 2007 with our unique style of mexican food.
                         Now we are growing slowly in London and the UK.
                         We have been expanding the past 10 years and now we have 25 restaurants. We would
-                        like to thank everyone who has supported us and helped us grow.</h3>
+                        like to thank everyone who has supported us and helped us grow.
+                        <br>
+                        <br>Have a look at some images of 3 of our multiple branches and some snapshots
+                            of our cuisine.
+                    </h3>
                 </div>
             </div>
             <div class="image">
+                <!-- Slider main container -->
+                <div class="swiper">
+                    <!-- Additional required wrapper -->
+                    <div class="swiper-wrapper">
+                        <!-- Slides -->
+                        <div class="swiper-slide"><img src="{{url_for('static', filename='restaurant1.png')}}"></div>
+                        <div class="swiper-slide"><img src="{{url_for('static', filename='restaurant2.jpg')}}"></div>
+                        <div class="swiper-slide"><img src="{{url_for('static', filename='restaurant3.png')}}"></div>
+
+                    </div>
+                    <!-- pagination -->
+                    <div class="swiper-pagination"></div>
+
+                    <!-- navigation buttons -->
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+
+                </div>
+            </div>
+            <div class="image2">
                 <!-- Slider main container -->
                 <div class="swiper">
                     <!-- Additional required wrapper -->
@@ -88,3 +111,11 @@
 </body>
 
 {% endblock %}
+
+<footer>
+    <footer>
+        {% block footer %}
+        &copy; Copyright 2023 by <a href="/about">Group 29</a>.
+        {% endblock %}
+      </footer>
+</footer>
