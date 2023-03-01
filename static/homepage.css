@@ -10,16 +10,7 @@ body {
     background-color: #E7DED0;
 }
 
-.background {
-    width: 100%;
-    height: 100vh;
-    background-image: linear-gradient(rgba(11, 211, 21, 0.75), rgba(0, 0, 0, 0.75)), url(../static/bckground.jpg);
-    background-size: cover;
-    background-position: center;
-}
-
 /* Header Banner*/
-
 .banner {
     width: 100%;
     height: 100vh;
