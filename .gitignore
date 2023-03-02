@@ -1,2 +1,3 @@
 # ignores specific webdriver files for selenium
 .exe
+.idea/workspace.xml
