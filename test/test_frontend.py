@@ -1,4 +1,4 @@
-from app import *
+from driver import *
 import unittest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -16,7 +16,7 @@ class TestStringMethods(unittest.TestCase):
         browser.find_element(By.CSS_SELECTOR, "input[type='submit']").click()
         assert browser.title != "401 Unauthorized"
         browser.get('http://127.0.0.1:5000/logout')
-        browser.get('http://127.0.0.1:5000/status-waiter-deliver')
+        browser.get('http://127.0.0.1:5000/status-waiter')
         assert browser.title == "401 Unauthorized"
 
     def test_orders(self):
@@ -33,6 +33,7 @@ class TestStringMethods(unittest.TestCase):
         browser.find_element(By.ID, "id_password").send_keys("password")
         browser.find_element(By.CSS_SELECTOR, "input[type='submit']").click()
         browser.get('http://127.0.0.1:5000/status-waiter')
+        sleep(0.1)
         browser.find_elements(By.TAG_NAME, 'button')[0].click()
         browser.get('http://127.0.0.1:5000/logout')
         browser.get('http://127.0.0.1:5000/menu/3678')

@@ -2,11 +2,13 @@
 
 This project uses Flask
 
-install flask using `pip install flask`, `pip install flask-sqlalchemy`, `pip install flask_login` and `pip install selenium`.
+Install dependencies using `pip install -r requirements`.
 
-run tests with `python -m unittest test.<<insert test name>>`
+Run tests with `python -m unittest test.<<insert test name>>`.
 
-run server simply with `python app.py` 
+Run all tests with run_tests.bat (windows only).
+
+Run server simply with `python driver.py` 
 
 ---
 
