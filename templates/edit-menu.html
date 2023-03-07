@@ -73,8 +73,15 @@
       </select>
     <input type="text" name="price" id="price" placeholder="price">
     <input type="text" name="calories" id="calories" placeholder="calories">
+
+    <label for="img">Select image:</label>
+    <input type="file" id="image" name="image" accept="image/*" >
+
+
     <input type="checkbox" name="vegan" id="vegan"> Vegan</input>
     <input type="checkbox" name="alcohol" id="alcohol"> Alcohol</input>
+
+
     <button id="order_button">Add Item</button>
 </form>
 {% endblock %}

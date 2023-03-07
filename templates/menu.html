@@ -18,6 +18,7 @@
 <table class="table table-striped">
   <thead>
     <tr>
+      <th scope="col">Image</th>
       <th scope="col">Name</th>
       <th scope="col">Price (£)</th>
       <th scope="col">Calories (kCal)</th>
@@ -30,6 +31,7 @@
         {% if food.soldout == 'false' %}
         <div class="item">
             <tr>
+                <td>{{ food.image }}</td>
                 <td>{{ food.name }}</td>
                 <td>{{ food.price }}</td>
                 <td>{{ food.cals }}</td>
