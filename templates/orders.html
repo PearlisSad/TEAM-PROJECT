@@ -13,7 +13,6 @@
 <table class="table table-striped">
   <thead>
     <tr>
-      <th scope="col">Image</th>
       <th scope="col">Name</th>
       <th scope="col">Price (£)</th>
       <th scope="col">Edits</th>
@@ -23,7 +22,6 @@
   <tbody>
     {% for o in orderdb%}
         <tr>
-            <td>{{ o.image }}</td>
             <td>{{ o.menu_item }}</td>
             <td>{{ o.menu_price }}</td>
             <td>{{ o.edit }}</td>

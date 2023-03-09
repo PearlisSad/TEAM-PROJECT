@@ -11,6 +11,7 @@ class Menu(db.Model):
     cals = db.Column(db.String(5), nullable=False)
     diet = db.Column(db.String(10))
     soldout = db.Column(db.String(10), nullable=False)
+    image = db.Column(db.String(100))
 
 
 class Admin_User(UserMixin, db.Model):

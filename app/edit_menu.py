@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request, redirect
 from app.models import Menu
 from app.login import login_required
 from app.extensions import db
+import os
 
 edit_menu = Blueprint('edit_menu', __name__,
                         template_folder='templates', static_folder='static')
@@ -40,13 +41,21 @@ def editmenu_add():
     item_price = request.form['price']
     item_calories = request.form['calories']
     item_diet = ""
+    item_image = request.files['image']
 
     if request.form.get('vegan'):
         item_diet += "Ve, "
     if request.form.get('alcohol'):
         item_diet += "18+"
 
-    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet, soldout="false")
+    if not os.path.exists('static'):
+        os.mkdir('static')
+    if not os.path.exists(os.path.join('static', 'Menu_items')):
+        os.mkdir(os.path.join('static', 'Menu_items'))
+
+    item_image.save(os.path.join('static', 'Menu_items', item_image.filename))
+
+    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet, soldout="false", image=item_image.filename)
     db.session.add(item)
     db.session.commit()
 
