@@ -1,5 +1,6 @@
-flask
+flask~=2.2.2
 flask-sqlalchemy
 flask-login
-selenium
+selenium~=4.8.2
 webdriver-manager
+WTForms~=3.0.1
