@@ -48,3 +48,7 @@ class Orders_archive(db.Model):
     status = db.Column(db.String(80))
     order_time = db.Column(db.DateTime, default=datetime.utcnow().replace(microsecond=0))
     delivery_time = db.Column(db.DateTime)
+
+class Waiter_calling(db.Model):
+    table_id = db.Column(db.Integer, primary_key=True)
+    waiterCalled = db.Column(db.String(80))

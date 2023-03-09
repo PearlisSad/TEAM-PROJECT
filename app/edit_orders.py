@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect
 from app.extensions import db
-from app.models import Orders
+from app.models import Orders,Waiter_calling
 
 edit_orders = Blueprint('edit_orders', __name__,
                         template_folder='templates', static_folder='static')
@@ -45,5 +45,12 @@ def cook(num):
 def delivered(num):
     orderdb = Orders.query.filter_by(id=num).first()
     orderdb.status = "delivered"
+    db.session.commit()
+    return redirect('/status-waiter/')
+
+@edit_orders.route('/WaiterCalled/<int:num>/')
+def waiterCalled(num):
+    waiter = Waiter_calling.query.filter_by(table_id=num).first()
+    waiter.status = "Satisfied"
     db.session.commit()
     return redirect('/status-waiter/')
