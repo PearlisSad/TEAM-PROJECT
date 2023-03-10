@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect
-from app.models import Orders
+from app.models import Orders,Waiter_calling
 from app.login import login_required
 
 waiter = Blueprint('waiter', __name__,
@@ -15,4 +15,5 @@ def statuswaitermenu():
 def statuswaiterinner():
     pending = Orders.query.filter_by(status="pending")
     ready = Orders.query.filter_by(status="ready")
-    return render_template("status-waiter-inner.html", pending=pending, ready=ready)
+    tableStatus = Waiter_calling.query.filter_by(waiterCalled="Called")
+    return render_template("status-waiter-inner.html", pending=pending, ready=ready, tableStatus=tableStatus)

@@ -48,3 +48,20 @@
     </tr>
     {% endfor %}
 </table>
+
+<h2>Tables calling</h2>
+<table>
+    <tr>
+      <th>Table Num</th>
+    </tr>
+    {% for table in tableStatus %}
+    <tr>
+      <td>{{ table.table_id}}</td>
+      <td>
+        <form action="/WaiterCalled/{{ table.table_id }}" method="GET">
+            <button>Going</button>
+          </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>

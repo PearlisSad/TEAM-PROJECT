@@ -20,3 +20,4 @@ def orders(num):
     # sum of the prices
     total = format(sumPrice(orderdb), '.2f')
     return render_template('orders.html', num=num, orderdb=orderdb, count=count, total=total)
+    
