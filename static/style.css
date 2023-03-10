@@ -38,6 +38,10 @@ body {
     float: left;
     vertical-align: left;
 }
+
+.navbar {
+  background-color: #007500;
+}
 .navigation{
     float: middle;
     height:100%;

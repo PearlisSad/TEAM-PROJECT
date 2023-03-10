@@ -31,7 +31,7 @@
         {% if food.soldout == 'false' %}
         <div class="item">
             <tr>
-                <td>{{ food.image }}</td>
+                <td><img src="/static/Menu_items/{{ food.image }}" width="150"></td>
                 <td>{{ food.name }}</td>
                 <td>{{ food.price }}</td>
                 <td>{{ food.cals }}</td>
@@ -56,6 +56,7 @@
 <table class="table table-striped">
   <thead>
     <tr>
+      <th scope="col">Image</th>
       <th scope="col">Name</th>
       <th scope="col">Price (£)</th>
       <th scope="col">Calories (kCal)</th>
@@ -68,6 +69,7 @@
         {% if drink.soldout == 'false' %}
         <div class="item">
             <tr>
+                <td><img src="/static/Menu_items/{{ drink.image }}" width="150"></td>
                 <td>{{ drink.name }}</td>
                 <td>{{ drink.price }}</td>
                 <td>{{ drink.cals }}</td>

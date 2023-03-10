@@ -65,7 +65,7 @@
     {% endfor %}
 </table>
 
-<form action="/edit-menu/add/" method="post">
+<form action="/edit-menu/add/" method="post" enctype="multipart/form-data">
     <input type="text" name="item_name" id="item_name" placeholder="name">
     <select name="type" id="type">
         <option value="food">Food</option>
@@ -74,8 +74,12 @@
     <input type="text" name="price" id="price" placeholder="price">
     <input type="text" name="calories" id="calories" placeholder="calories">
 
+    <!--
     <label for="img">Select image:</label>
     <input type="file" id="image" name="image" accept="image/*" >
+    -->
+
+    <input type="file" name="image">
 
 
     <input type="checkbox" name="vegan" id="vegan"> Vegan</input>
