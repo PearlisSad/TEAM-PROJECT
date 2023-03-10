@@ -52,5 +52,6 @@ def delivered(num):
 def waiterCalled(num):
     waiter = Waiter_calling.query.filter_by(table_id=num).first()
     waiter.status = "Satisfied"
+    db.session.add(waiter)
     db.session.commit()
     return redirect('/status-waiter/')
