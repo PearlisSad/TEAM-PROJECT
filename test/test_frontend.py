@@ -24,7 +24,8 @@ class TestStringMethods(unittest.TestCase):
         browser.find_element(By.ID, "num").send_keys("3678")
         browser.find_element(By.CSS_SELECTOR, "input[type='submit']").click()
         browser.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
-        browser.find_element(By.ID, "order_button").click()
+        #browser.find_element(By.ID, "order_button").click()
+        browser.get('http://127.0.0.1:5000/orders/3678')
         assert "3678" in browser.find_element(By.ID, "table_number").text
         assert "1" in browser.find_element(By.ID, "total_items").text
 
@@ -51,8 +52,6 @@ class TestStringMethods(unittest.TestCase):
         browser.find_element(By.ID, "order_button").click()
         assert "ao10.55" in browser.find_elements(By.TAG_NAME, 'table')[0].text
         
-
-
     def test_buttons(self):
         None
         #browser.get('http://127.0.0.1:5000/')

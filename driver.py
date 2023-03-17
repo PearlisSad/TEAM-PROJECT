@@ -1,7 +1,9 @@
-from flask import Flask, render_template, request, redirect, session
-from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
-from datetime import datetime, timedelta
+'''
+@author: Team 29
+@company: Team 29
+'''
+
+from flask import Flask
 
 from app.info import info
 from app.view_menu import view_menu
@@ -39,4 +41,4 @@ def ResetDatabase():
         db.create_all()
 
 if __name__ == '__main__':
-    app.run(debug=False)
+    app.run(host="0.0.0.0")
