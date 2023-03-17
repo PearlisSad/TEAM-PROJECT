@@ -19,12 +19,14 @@
 </div>
 
 <div class="container text-center">
-  <h2>Menu</h2>
+  <h2>MENU</h2>
+  <br>
   <input id="vegan" type="checkbox" onchange="filter()"> Vegan</input>
   <input id="alcohol" type="checkbox" onchange="filter()"> Alcohol Free</input>
 </div>
 <br><br>
-<h4> Food</h4>
+<h4> FOOD</h4>
+<br>
 <table class="table table-striped">
   <thead>
     <tr>
@@ -63,7 +65,8 @@
 <tbody>
 
   <br>
-  <h4> Drinks </h4>
+  <h4> DRINKS </h4>
+  <br>
   <table class="table table-striped">
     <thead>
       <tr>
@@ -99,10 +102,12 @@
       {% endfor %}
     </tbody>
   </table>
-
-  <form action="/orders/{{num}}/" method="GET">
-    <button id="order_button">Orders</button>
-  </form>
+  
+  <div class="confirm">
+    <form action="/orders/{{num}}/" method="GET">
+      <button id="order_button">Orders</button>
+    </form>
+  </div>
 
 
   {% endblock %}
