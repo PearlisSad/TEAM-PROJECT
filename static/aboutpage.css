@@ -68,6 +68,7 @@ body {
     width: 100%;
 
 }
+
 /*page content*/
 
 .container {
@@ -156,7 +157,13 @@ h1 {
     animation: start 3000ms ease-in-out forwards 200ms;
 }
 
-.content-section .content h2{
+@keyframes start {
+    100% {
+        background-size: 300% 300%;
+    }
+}
+
+h2 {
     margin-top: 20px;
     color: white;
     margin: auto;
@@ -192,4 +199,3 @@ h1 {
     background: black;
     padding: 10px 10px;
 }
-
