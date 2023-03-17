@@ -4,14 +4,10 @@
     list-style: none;
     text-decoration: none;
     font-family: cursive;
-    color: black;
+    color: white;
 }
 
-body{
-    background-color: #E7DED0;
-}
-
-/*body {
+body {
     background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
     background-size: 400% 400%;
 	animation: gradient 15s ease infinite;
@@ -28,7 +24,7 @@ body{
 	100% {
 		background-position: 0% 50%;
 	}
-}*/
+}
 
 .navbar {
     width: 85%;
@@ -53,7 +49,7 @@ body{
 
 .navbar ul li a {
     text-decoration: none;
-    color: black;
+    color: white;
     text-transform: uppercase;
 
 }
@@ -85,4 +81,88 @@ ul {
 ol,
 ul {
     padding-left: 0;
+}
+
+button {
+    width: 100px;
+    height: auto;
+    padding: 15px 0;
+    text-align: center;
+    margin: 10px 10px;
+    border-radius: 40px;
+    font-weight: bold;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover span {
+    width: 100%;
+}
+
+button:hover {
+    border: none;
+    border: 2px solid white;
+}
+
+span {
+    background: #006847;
+    height: 100%;
+    width: 0%;
+    border-radius: 40px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: 0.5s;
+
+}
+
+input[type=number],
+input,
+select,
+textarea,
+textarea::placeholder {
+    width: 15%;
+    padding: 12px 20px;
+    margin: 10px 10px;
+    display: inline-block;
+    border: 2px solid white;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background: transparent;
+    color: white;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input:focus,
+textarea:default {
+    color: white;
+}
+h4 {
+    color: white;
+}
+
+.table-striped > tbody > tr:nth-of-type(2n+1) > * {
+
+    --bs-table-accent-bg: var(--bs-table-striped-bg);
+    color: white;
+}
+
+.table > :not(caption) > * > * {
+    padding: .5rem .5rem;
+    background-color: var(--bs-table-bg);
+    border-bottom-width: var(--bs-border-width);
+    box-shadow: inset 0 0 0 9999px var(--bs-table-accent-bg);
+    opacity: 0.99;
 }
