@@ -14,6 +14,8 @@ Staff login :
     Waiter: Username(Tommy), Password(password)
     Kitchen: Username(Vanessa), Password(password2)
 
+For accessing the documentation for python, please open /docs/build/genindex.html
+
 ---
 
 ## Frontend Notes:
