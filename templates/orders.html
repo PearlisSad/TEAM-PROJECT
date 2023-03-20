@@ -16,9 +16,10 @@
 </div>
 
 <div class="container text-center">
-    <h1>Orders</h1>
+    <h1>ORDERS</h1>
     <br>
     <h2 id="table_number">Table {{num}}</h2>
+    <br>
 </div>
 <table class="table table-striped">
   <thead>
@@ -38,7 +39,7 @@
             <td>{{ o.status }}</td>
             <td>
                 <form action="/delete/{{num}}/{{o.id}}">
-                    <button type="submit">Delete</button>
+                    <button id="button" button type="submit"><span></span>Delete</button>
                 </form>
             </td>
         </tr>
@@ -51,7 +52,7 @@
 <p id="price"> Total Price -  £{{total}}</p>
 
 <form action="/menu/{{num}}" method="GET">
-    <button>Back To Menu</button>
+  <button id="button"><span></span>Return</button>
 </form>
 
 {% endblock %}
