@@ -28,7 +28,7 @@
                     <h1>About Us</h1>
                 </div>
                 <div class="content">
-                    <p1>Our restaurant, Oaxaca, started in 2007 with our unique style of mexican food.
+                    Our restaurant, Oaxaca, started in 2007 with our unique style of mexican food.
                         Now we are growing slowly in London and the UK.
                         We have been expanding the past 10 years and now we have 25 restaurants. We would
                         like to thank everyone who has supported us and helped us grow.
@@ -36,13 +36,11 @@
                         <br>Take a look at these images of some of our branches and our
                         most popular dishes! To take a look at our menu, put your table number in the prompt
                         under the menu to see what we have to serve.
-                    </p1>
+                    
                     <br>
                     <br>
                     <h2>Group 29</h2>
                     <br>
-                    <p2>
-
                         Ismail Abdul Sattar<br>
                         Samuel Bennett<br>
                         Salma Bocus<br>
@@ -52,51 +50,31 @@
                         Augusta Martins-Mondim<br>
                         Man Ong<br>
                         Lok Yeung
-
-                    </p2>
                 </div>
             </div>
             <div class="image">
-                <!-- Slider main container -->
+                <!-- First image container -->
                 <div class="swiper">
-                    <!-- Additional required wrapper -->
+                    
                     <div class="swiper-wrapper">
-                        <!-- Slides -->
+                        
                         <div class="swiper-slide"><img src="{{url_for('static', filename='restaurant1.png')}}"></div>
                         <div class="swiper-slide"><img src="{{url_for('static', filename='restaurant2.jpg')}}"></div>
                         <div class="swiper-slide"><img src="{{url_for('static', filename='restaurant3.png')}}"></div>
-
-                    </div>
-                    <!-- pagination -->
-                    <div class="swiper-pagination"></div>
-
-                    <!-- navigation buttons -->
-                    <div class="swiper-button-prev"></div>
-                    <div class="swiper-button-next"></div>
-
-                </div>
-            </div>
-            <div class="image2">
-                <!-- Slider main container -->
-                <div class="swiper">
-                    <!-- Additional required wrapper -->
-                    <div class="swiper-wrapper">
-                        <!-- Slides -->
                         <div class="swiper-slide"><img src="{{url_for('static', filename='food.jpg')}}"></div>
                         <div class="swiper-slide"><img src="{{url_for('static', filename='food2.jpg')}}"></div>
                         <div class="swiper-slide"><img src="{{url_for('static', filename='tacos.jpg')}}"></div>
 
                     </div>
-                    <!-- pagination -->
+                    
                     <div class="swiper-pagination"></div>
 
-                    <!-- navigation buttons -->
+                   
                     <div class="swiper-button-prev"></div>
                     <div class="swiper-button-next"></div>
 
                 </div>
             </div>
-        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
 
@@ -121,13 +99,6 @@
             }
         });
     </script>
-
 </body>
 
 {% endblock %}
-
-<footer>
-    {% block footer %}
-    &copy; Copyright 2023 by <a href="/about">Group 29</a>.
-    {% endblock %}
-</footer>

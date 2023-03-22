@@ -58,6 +58,11 @@ p {
 .navbar {
   background-color: #007500;
 }
+
+.navbar nav{
+    justify-content: left;
+}
+
 .navigation{
     float: middle;
     height:100%;

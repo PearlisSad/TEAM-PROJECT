@@ -8,8 +8,9 @@
 }
 
 body {
-    background-color: #E7DED0;
-    min-height: 100vh;
+    background-image:url(../static/maya.jpg);
+    background-size: cover;
+    background-position: center;
     display: flex;
     flex-direction: column;
 }
@@ -17,9 +18,22 @@ body {
 .background {
     width: 100%;
     height: 100vh;
-    background-image: linear-gradient(rgba(25, 128, 42, 0.75), rgba(0, 0, 0, 0.75)), url(../static/maya.jpg);
-    background-size: cover;
-    background-position: center;
+    background-image: linear-gradient(109.6deg, rgb(0, 204, 130, 0.75) 11.2%, rgb(58, 181, 46, 0.75) 91.7%);
+    background-size: 400% 400%;
+	animation: gradient 10s ease infinite;
+	height: 100vh;
+}
+
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
 }
 
 .navbar {
@@ -68,11 +82,14 @@ body {
     width: 100%;
 }
 
-dl,ol,ul {
+dl,
+ol,
+ul {
     margin-bottom: 0;
 }
 
-ol, ul {
+ol,
+ul {
     padding-left: 0;
 }
 
@@ -80,18 +97,102 @@ ol, ul {
     margin: auto;
     width: 50%;
     padding: 60px 0;
-    color: white;
+    background: 50% 100% / 50% 50% no-repeat radial-gradient(ellipse at bottom, #fff, transparent, transparent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: start 3000ms ease-in-out forwards 200ms,
+        glow 2500ms linear infinite 2000ms;
+}
+
+@keyframes start {
+    100% {
+        background-size: 300% 300%;
+    }
+}
+
+@keyframes glow {
+    40% {
+        text-shadow: 0 0 8px #fff;
+    }
 }
 
 .form {
-    border-radius: 10px;
-    width: 70%;
+    border-radius: 15px 50px 15px;
+    width: 60%;
     padding: 20px 20px;
     border-radius: 15px 50px 15px;
     margin: auto;
-    border: 1px solid black;
-    opacity: 0.6;
-    background-color: #006847;
+    border: 2px solid white;
+    opacity: 0.99;
     color: white;
-    
+    position: relative;
+
+}
+
+button {
+    width: 100px;
+    height: auto;
+    padding: 15px 0;
+    text-align: center;
+    margin: 10px 10px;
+    border-radius: 40px;
+    font-weight: bold;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover span {
+    width: 100%;
+}
+
+button:hover {
+    border: none;
+    border: 2px solid white;
+}
+
+span {
+    background: #006847;
+    height: 100%;
+    width: 0%;
+    border-radius: 40px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: 0.5s;
+
+}
+
+input[type=number],
+input,
+select,
+textarea,
+textarea::placeholder {
+    width: 10%;
+    padding: 12px 20px;
+    margin: 10px 10px;
+    display: inline-block;
+    border: 2px solid white;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background: transparent;
+    color: white;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input:focus,
+textarea:default {
+    color: white;
 }

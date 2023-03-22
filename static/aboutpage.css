@@ -8,18 +8,32 @@
 }
 
 body {
-    background-color: #E7DED0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background-image: url(../static/mexico.jpg);
+    background-position: center;
+    background-attachment:local;
+    background-position: center;
+    object-fit: fill;
 }
 
 .background {
     width: 100%;
     height: 100vh;
-    background-image: linear-gradient(rgba(228, 21, 21, 0.75), rgba(0, 0, 0, 0.75)), url(../static/mexico.png);
-    background-size: cover;
-    background-position: center;
+    background-image: linear-gradient(109.6deg, rgb(0, 0, 0, 0.75) 11.2%, rgb(247, 30, 30, 0.75) 100.3%); 
+    background-size: 400% 400%;
+	animation: gradient 10s ease infinite;
+	height: 100vh;
+}
+
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
 }
 
 /* Header Banner*/
@@ -68,6 +82,7 @@ body {
     width: 100%;
 
 }
+
 /*page content*/
 
 .container {
@@ -85,17 +100,7 @@ body {
 .image {
     float: right;
     width: 40%;
-    height: 5%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-}
-
-.image2 {
-    float: right;
-    width: 40%;
-    height: 70%;
+    height: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -106,14 +111,7 @@ body {
     width: 100%;
     height: 100%;
     border-radius: 10px;
-    padding: 1;
-}
-
-.image2 img {
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    padding: 1;
+    border: 3px solid #ffffff00;
 }
 
 h1 {
@@ -156,7 +154,13 @@ h1 {
     animation: start 3000ms ease-in-out forwards 200ms;
 }
 
-.content-section .content h2{
+@keyframes start {
+    100% {
+        background-size: 300% 300%;
+    }
+}
+
+h2 {
     margin-top: 20px;
     color: white;
     margin: auto;
@@ -169,9 +173,10 @@ h1 {
 }
 
 .swiper {
-    height: 350;
+    height: 345;
     width: auto;
     border-radius: 10px;
+    border: 3px solid #fff;
 }
 
 .swiper .swiper-button-prev,
@@ -181,15 +186,9 @@ h1 {
 
 .swiper .swiper-button-prev:hover,
 .swiper .swiper-button-next:hover {
-    color: #006847;
+    color: #fff;
 }
 
 .swiper .swiper-pagination-bullet-active {
-    background: #006847;
+    background: #fff;
 }
-
-.footer {
-    background: black;
-    padding: 10px 10px;
-}
-

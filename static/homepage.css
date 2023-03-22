@@ -103,12 +103,26 @@ body {
 .inner-container {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(9, 255, 0, 0.4) 25%, rgb(255, 255, 255, 0.75) 50%, rgb(192, 17, 17) 75%, rgba(10, 10, 10, 0.6) 100%);
+    background: linear-gradient(135deg, rgba(255, 230, 0, 0.733) 25%,rgba(9, 255, 0, 0.4) 50%, rgb(192, 17, 17) 75%, rgba(10, 10, 10, 0.6) 100%);
     position: absolute;
     top: 0;
     background-repeat: no-repeat;
     background-size: 400% 400%;
-    transition: 2s;
+    animation: gradient 20s ease-out infinite;
+	height: 100vh;
+}
+
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+        background-position-y: center;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
 }
 
 .box1 {
@@ -121,9 +135,6 @@ body {
     padding: 0;
 }
 
-.container:hover .inner-container {
-    background-position: 100% 100%;
-}
 
 button {
     width: 200px;
@@ -132,7 +143,7 @@ button {
     margin: 20px 10px;
     border-radius: 15px 50px 15px;
     font-weight: bold;
-    border: 2px solid #006847;
+    border: 2px solid #ffff;
     background: transparent;
     color: white;
     cursor: pointer;
@@ -147,6 +158,7 @@ button:hover span {
 
 button:hover {
     border: none;
+    border: 2px solid #ffff;
 }
 
 span {
