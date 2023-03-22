@@ -52,7 +52,7 @@
         <td>{{ food.diet }}</td>
         <form action='/menu/{{num}}/{{food.id}}/' method='POST'>
           <td>
-            <input type="text" name="food_edit" id="food_edit">
+            <input type="text" name="food_edit" id="food_edit" maxlength="25">
           </td>
           <td>
             <button type="submit"><span></span>Add</button>

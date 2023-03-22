@@ -19,10 +19,6 @@ def statuswaiterinner():
     tableStatus = Waiter_calling.query.filter_by(waiterCalled="Called")
     try:
         orders_delivered = Orders.query.filter_by(status="delivered").first()
-        first_Orders_archive = Orders_archive(id=orders_delivered.id, table_id=orders_delivered.table_id, menu_item=orders_delivered.menu_item, menu_price=orders_delivered.menu_price, edit=orders_delivered.edit, status=orders_delivered.status, order_time=orders_delivered.order_time, delivery_time = orders_delivered.delivery_time)
-        db.session.add(first_Orders_archive)
-        db.session.delete(orders_delivered)
-        db.session.commit()
     except:
         return render_template("status-waiter-inner.html", orders_delivered=orders_delivered, pending=pending, ready=ready, tableStatus=tableStatus)
     
