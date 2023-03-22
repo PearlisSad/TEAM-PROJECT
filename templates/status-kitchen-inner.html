@@ -7,7 +7,8 @@
         <th scope="col">Table Num</th>
         <th scope="col">Item</th>
         <th scope="col">Price (£)</th>
-        <th scope="col">Order Times</th>
+        <th scope="col">Edits</th>
+        <th scope="col">Complete Order</th>
       </tr>
     </thead>
   <div class="item">
@@ -17,6 +18,7 @@
                   <td>{{ order.table_id}}</td>
                   <td>{{ order.menu_item }}</td>
                   <td>{{ order.order_time }}</td>
+                  <td>{{ order.edit }}</td>
                   <td>
                     <form action="/cook/{{ order.id }}" method="GET">
                       <button>Ready to be served</button>
