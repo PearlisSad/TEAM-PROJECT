@@ -43,6 +43,9 @@ def editmenu_add():
     item_diet = ""
     item_image = request.files['image']
 
+    if item_image == "":
+        item_image == "placeholder.jpeg"
+
     if request.form.get('vegan'):
         item_diet += "Ve, "
     if request.form.get('alcohol'):
@@ -53,9 +56,13 @@ def editmenu_add():
     if not os.path.exists(os.path.join('static', 'Menu_items')):
         os.mkdir(os.path.join('static', 'Menu_items'))
 
-    item_image.save(os.path.join('static', 'Menu_items', item_image.filename))
+    try:
+        item_image.save(os.path.join('static', 'Menu_items', item_image.filename))
+        image_name = item_image.filename
+    except:
+        image_name = "placeholder.jpeg"
 
-    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet, soldout="false", image=item_image.filename)
+    item = Menu(name = item_name, type = item_type, price = item_price, cals = item_calories, diet = item_diet, soldout="false", image=image_name)
     db.session.add(item)
     db.session.commit()
 

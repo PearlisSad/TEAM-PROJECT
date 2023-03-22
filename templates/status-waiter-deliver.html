@@ -1,5 +1,5 @@
 <!-- all content must be inside `block content` and `endblock` -->
-{% extends 'base.html' %}
+{% extends 'base-admin.html' %}
 
 <title>
   {% block title %}
@@ -8,25 +8,33 @@
 </title>
 
 {% block content %}
+<div class="container text-center">
   <h2>Menu</h2>
-
-  <table>
-    <tr>
-      <th>Table Num</th>
-      <th>Item</th>
-      <th>Price (£)</th>
-      <th>Deliver</th>
-    </tr>
-    {% for order in orderdb %}
+  </div>
+  <table class="table table-striped">
+    <thead>
       <tr>
-        <td>{{ order.table_id }}</td>
-        <td>{{ order.menu_item }}</td>
-        <td>{{ order.menu_price }}</td>
-        <td>
-          <form action="/delivered/{{ order.id }}" method="GET">
-            <button>Delivered</button>
-          </form>
-        </td>
-    {% endfor %}
+        <th scope="col">Table Num</th>
+        <th scope="col">Item</th>
+        <th scope="col">Price (£)</th>
+        <th scope="col">Deliver</th>
+      </tr>
+    </thead>
+  <div class="item">
+      <tbody>
+        {% for order in orderdb %}
+              <tr>
+                  <td>{{ order.table_id}}</td>
+                  <td>{{ order.menu_item }}</td>
+                  <td>{{ order.menu_price }}</td>
+                  <td>
+                    <form action="/delivered/{{ order.id }}" method="GET">
+                      <button>Delivered</button>
+                    </form>
+                  </td>
+              </tr>
+          {% endfor %}
+      </tbody>
   </table>
+
 {% endblock %}
