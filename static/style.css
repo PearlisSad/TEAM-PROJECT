@@ -1,102 +1,54 @@
-*{
+* {
     margin: 0;
     padding: 0;
     list-style: none;
     text-decoration: none;
-}
-
-body {
-    background-color:#E7DED0;
-}
-
-#content {
-    margin: 12px;
-}
-
-h3 {
-    color: white;
-    -webkit-background-clip: text;
-    background-clip: text;
-    font-size: 20px;
     font-family: cursive;
-    font-weight: normal;
+    box-sizing: border-box;
 }
-
-td {
-    font-size: 18px;
-}
-
-p {
-    font-size: 18px;
-}
-
 /* Header Banner*/
-.header{
-    width: 100%;
-    height:120px;
-    display: block;
-    background-color: darkgreen;
-}
-.inner_header{
-    width: 1000px;
-    height:100%;
-    display:block;
-    margin: 1 auto;
-}
-.logo_container{
-    height: 100%;
-    display: table;
-    float: left;
-}
-.logo_container img{
-    height: 100%;
-    display: table;
-    float: left;
-    vertical-align: left;
-}
 
 .navbar {
-  background-color: #007500;
-}
-
-.navbar nav{
-    justify-content: left;
-}
-
-.navigation{
-    float: middle;
-    height:100%;
-}
-.navigation a{
-    height:100%;
-    display: table;
-    float: left;
-    padding: 0px 20px;
-}
-.navigation a:last-child{
-   padding-right: 0;
-}
-.navigation a li{
-    display: table-cell;
-    vertical-align: middle;
-    height: 100%;
-    color: white;
-    font-family: cursive;
-    font-size: 32px;
-   
-}
-
-/* Images*/
-.column {
-    flex: 33.33%;
-    padding: 5px;
-}
-
-.row {
+    width: 85%;
+    margin: auto;
+    padding: 35px 0;
     display: flex;
+    align-items: center;
+    justify-content: flex-start;
 }
 
-footer{
-    margin: 12px;
-    min-width: 50px;
+.logo {
+    width: 240px;
+    cursor: pointer;
+}
+
+.navbar ul li {
+    list-style: none;
+    display: inline-block;
+    margin: 0 20px;
+    position: relative;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: white;
+    text-transform: uppercase;
+
+}
+
+.navbar ul li::after {
+    content: '';
+    height: 3px;
+    width: 0;
+    background: #006847;
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    transition: 0.5s;
+
+}
+
+.navbar ul li:hover::after {
+    width: 100%;
+
 }
