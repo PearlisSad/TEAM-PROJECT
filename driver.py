@@ -1,3 +1,8 @@
+'''
+@author: Team 29
+@company: Team 29
+'''
+
 from flask import Flask
 
 from app.info import info

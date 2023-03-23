@@ -1,9 +1,9 @@
 from flask import Blueprint, render_template, request, redirect, session
-from flask_login import LoginManager, UserMixin, login_required, logout_user, login_user
+from flask_login import login_required, logout_user, login_user
 from app.models import Admin_User
-from app.extensions import db, login_manager
+from app.extensions import login_manager
 import hashlib as h
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 user_login = Blueprint('login', __name__,
                         template_folder='templates', static_folder='static')

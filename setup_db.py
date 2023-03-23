@@ -14,6 +14,7 @@ with app.app_context():
     item2 = Menu(name = "Chicken Club Sandwitch", type = "food", price = 7.65, cals = "728", diet = "",soldout="false", image="chicken_club_sandwitch.jpeg")
     item3 = Menu(name = "Peroni Beer", type = "drink", price = 5.25, cals = "112", diet = "Ve, 18+",soldout="false", image="peroni_beer.jpeg")
     waiterCall = Waiter_calling(table_id =0, waiterCalled = "Called")
+
     db.session.add(item)
     db.session.add(item1)
     db.session.add(item2)

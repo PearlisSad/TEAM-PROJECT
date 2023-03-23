@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect
+from flask import Blueprint, redirect
 from app.extensions import db
 from app.models import Orders,Waiter_calling
 
