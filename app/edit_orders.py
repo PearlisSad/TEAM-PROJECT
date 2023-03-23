@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect
+from flask import Blueprint, render_template, request, redirect
 from app.extensions import db
 from app.models import Orders,Waiter_calling
 
@@ -50,8 +50,23 @@ def delivered(num):
 
 @edit_orders.route('/WaiterCalled/<int:num>/')
 def waiterCalled(num):
+    
+    if Waiter_calling.query.filter_by(table_id=num).scalar():
+        waiter = Waiter_calling.query.filter_by(table_id=num).first()
+        waiter.status = "Called"
+        db.session.commit()
+    else:
+        waiter = Waiter_calling(table_id =num, status = "Called")
+        db.session.add(waiter)
+        db.session.commit()
+    return redirect('/')
+
+
+@edit_orders.route('/WaiterCalledFin/<int:num>/')
+def waiterCalledFin(num):
     waiter = Waiter_calling.query.filter_by(table_id=num).first()
     waiter.status = "Satisfied"
-    db.session.add(waiter)
     db.session.commit()
     return redirect('/status-waiter/')
+
+

@@ -16,7 +16,7 @@ def statuswaitermenu():
 def statuswaiterinner():
     pending = Orders.query.filter_by(status="pending")
     ready = Orders.query.filter_by(status="ready")
-    tableStatus = Waiter_calling.query.filter_by(waiterCalled="Called")
+    tableStatus = Waiter_calling.query.filter_by(status="Called")
     try:
         orders_delivered = Orders.query.filter_by(status="delivered").first()
     except:
